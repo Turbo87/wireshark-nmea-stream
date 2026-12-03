@@ -54,6 +54,11 @@ connections.
 
 ## Proprietary sentences
 
+The plugin decodes these proprietary sentences of [FLARM](https://flarm.com/),
+[Garmin](https://www.garmin.com/), [LXNAV](https://lxnav.com/),
+[OpenVario](https://www.openvario.org/), and
+[Larus](https://github.com/larus-breeze) devices.
+
 | Address | Sentence |
 | --- | --- |
 | `$PFLAU` | FLARM status and threat |
@@ -86,9 +91,14 @@ connections.
 The fields of a sentence are below `nmea0183_stream.<address>`. For example,
 `nmea0183_stream.pflaa` finds all `$PFLAA` sentences, and
 `nmea0183_stream.pflaa.id == "DD8F12"` finds the reports of one aircraft. Values
-keep the units of the sentence. The FLARM definitions follow the FLARM data
-port ICD (FTD-012). The OpenVario definitions follow the OpenVario protocol
-1.5, and the Larus definitions follow the Larus NMEA protocol 0.1.6.
+keep the units of the sentence.
+
+The FLARM definitions follow the
+[FLARM data port ICD (FTD-012)](https://www.flarm.com/wp-content/uploads/2024/04/FTD-012-Data-Port-Interface-Control-Document-ICD.pdf).
+The OpenVario definitions follow the
+[OpenVario protocol 1.5](https://github.com/Openvario/sensord/blob/master/OpenVario_Protocol.md),
+and the Larus definitions follow the
+[Larus NMEA protocol 0.1.6](https://github.com/larus-breeze/doc_larus/blob/master/documentation/Larus_NMEA_Protocol.md).
 
 ## Tests
 
