@@ -21,6 +21,8 @@ plugin once, run `tshark -X lua_script:nmea_stream.lua -r capture.pcapng`.
 
 Wireshark selects the plugin in these cases:
 
+- The plugin decodes the OpenVario TCP ports 4352 (variod to XCSoar) and 4353
+  (sensord to variod) from the first packet.
 - A heuristic finds NMEA 0183 over TCP and UDP. It accepts a conversation at
   the first packet with a sentence that has a correct checksum. Over TCP, that
   packet must also end with a complete sentence. Only a two-pass decode

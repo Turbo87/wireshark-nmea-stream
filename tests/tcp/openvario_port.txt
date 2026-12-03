@@ -1,0 +1,6 @@
+#port 4352
+# OpenVario variod sends from TCP port 4352. The dissector decodes the
+# connection from the first segment, without the heuristic.
+$POV,E,2.15,
+P,1013.25*6E\r\n
+$POV,E,-0.42,Q,312.5,S,96.3*02\r\n
