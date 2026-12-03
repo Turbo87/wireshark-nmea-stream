@@ -1,0 +1,194 @@
+Frame 1
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $LXWP0,Y,222.3,1665.5,1.71,1.71,1.71,1.71,1.71,1.71,239,174,10.1*5E
+        $LXWP0 LXNAV flight data
+            Logger running: True
+            True airspeed [km/h]: 222.3
+            Pressure altitude [m]: 1665.5
+            Vario sample 1 [m/s]: 1.71
+            Vario sample 2 [m/s]: 1.71
+            Vario sample 3 [m/s]: 1.71
+            Vario sample 4 [m/s]: 1.71
+            Vario sample 5 [m/s]: 1.71
+            Vario sample 6 [m/s]: 1.71
+            Heading [°]: 239
+            Wind direction [°]: 174
+            Wind speed [km/h]: 10.1
+
+Frame 2
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $LXWP0,N,,1266.5,,,,,,,,248,23.1*55
+        $LXWP0 LXNAV flight data
+            Logger running: False
+            Pressure altitude [m]: 1266.5
+            Wind direction [°]: 248
+            Wind speed [km/h]: 23.1
+
+Frame 3
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $LXWP0,X,abc,1266.5*2F
+        $LXWP0 LXNAV flight data
+            Logger running: X
+                [Expert Info (Warning/Malformed): Field value is not valid: X]
+                    [Field value is not valid: X]
+                    [Severity level: Warning]
+                    [Group: Malformed]
+            True airspeed: abc
+                [Expert Info (Warning/Malformed): Field value is not valid: abc]
+                    [Field value is not valid: abc]
+                    [Severity level: Warning]
+                    [Group: Malformed]
+            Pressure altitude [m]: 1266.5
+
+Frame 4
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $LXWP1,LX9000,45123,9.5,2.0,ABC123*5C
+        $LXWP1 LXNAV device information
+            Product: LX9000
+            Serial number: 45123
+            Software version: 9.5
+            Hardware version: 2.0
+            License: ABC123
+
+Frame 5
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $LXWP2,1.5,1.11,13,2.96,-3.03,1.35,45*02
+        $LXWP2 LXNAV glide settings
+            MacCready [m/s]: 1.5
+            Ballast overload factor: 1.11
+            Bugs [%]: 13
+            Polar a: 2.96
+            Polar b: -3.03
+            Polar c: 1.35
+            Volume [%]: 45
+
+Frame 6
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $LXWP3,47.76,0,2.0,5.0,15,30,2.5,1.0,0,100,0.1,,0*08
+        $LXWP3 LXNAV vario settings
+            Altitude offset [ft]: 47.76
+            Speed command mode: External switch (0)
+            Vario filter [s]: 2
+            TE filter [s]: 5
+            TE level [%]: 15
+            Vario average [s]: 30
+            Vario range: 2.5
+            Speed command dead band [m/s]: 1
+            Switch mode: Normal (0)
+            Speed command switch speed [km/h]: 100
+            Smart diff [m/s²]: 0.1
+            Time offset [h]: 0
+
+Frame 7
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PLXVF,,1.00,0.87,-0.12,-0.25,90.2,244.3,*64
+        $PLXVF LXNAV vario fast data
+            Acceleration X [g]: 1
+            Acceleration Y [g]: 0.87
+            Acceleration Z [g]: -0.12
+            Vario [m/s]: -0.25
+            Indicated airspeed [m/s]: 90.2
+            Pressure altitude [m]: 244.3
+
+Frame 8
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PLXVS,18.4,1,12.1,1543.2,L*00
+        $PLXVS LXNAV vario slow data
+            Outside air temperature [°C]: 18.4
+            Mode: Speed command (1)
+            Supply voltage [V]: 12.1
+            IGC pressure altitude [m]: 1543.2
+            Flap position: L
+
+Frame 9
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PLXV0,POLAR,W,1.780,-3.030,1.930,30.0,292,600,265,90,LS 7,0*21
+        $PLXV0 LXNAV vario setting
+            Setting: POLAR
+            Direction: W (Write or answer)
+            Value: 1.780
+            Value: -3.030
+            Value: 1.930
+            Value: 30.0
+            Value: 292
+            Value: 600
+            Value: 265
+            Value: 90
+            Value: LS 7
+            Value: 0
+
+Frame 10
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PLXVC,RADIO,A,COMM,128800,CELJE*27
+        $PLXVC LXNAV command
+            Key: RADIO
+            Message type: A (Answer)
+            Value: COMM
+            Value: 128800
+            Value: CELJE
+
+Frame 11
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PLXVTARG,KOLN,4628.80,N,01541.167,E,268.0*3C
+        $PLXVTARG LXNAV navigation target
+            Name: KOLN
+            Latitude [°]: 46.480000000000004
+            Longitude [°]: 15.686116666666665
+            Elevation [m]: 268
+
+Frame 12
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PLXVTARG,SOUTH,3352.10,S,15112.50,W,12.0*6B
+        $PLXVTARG LXNAV navigation target
+            Name: SOUTH
+            Latitude [°]: -33.86833333333333
+            Longitude [°]: -151.20833333333334
+            Elevation [m]: 12
+
+Frame 13
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PLXVTARG,EMPTY,,,,,*47
+        $PLXVTARG LXNAV navigation target
+            Name: EMPTY
+
+Frame 14
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PLXVTARG,BAD,4628.80,X,01541.167,E,268.0*6B
+        $PLXVTARG LXNAV navigation target
+            Name: BAD
+            Latitude: 4628.80,X
+                [Expert Info (Warning/Malformed): Field value is not valid: 4628.80,X]
+                    [Field value is not valid: 4628.80,X]
+                    [Severity level: Warning]
+                    [Group: Malformed]
+            Longitude [°]: 15.686116666666665
+            Elevation [m]: 268
+

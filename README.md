@@ -54,6 +54,15 @@ and UDP, these filters find packets where a sentence crosses a packet boundary:
 | `$PFLAM` | FLARM messaging |
 | `$PFLAL` | FLARM debug message |
 | `$PGRMZ` | Garmin barometric altitude |
+| `$LXWP0` | LXNAV flight data |
+| `$LXWP1` | LXNAV device information |
+| `$LXWP2` | LXNAV glide settings |
+| `$LXWP3` | LXNAV vario settings |
+| `$PLXVF` | LXNAV vario fast data |
+| `$PLXVS` | LXNAV vario slow data |
+| `$PLXV0` | LXNAV vario setting |
+| `$PLXVC` | LXNAV command |
+| `$PLXVTARG` | LXNAV navigation target |
 
 The fields of a sentence are below `nmea0183_stream.<address>`. For example,
 `nmea0183_stream.pflaa` finds all `$PFLAA` sentences, and

@@ -66,7 +66,9 @@ local AIRCRAFT_TYPE = { [0x0] = "Unknown", [0x1] = "Glider", [0x2] = "Tow plane"
 --   string    text
 --   code      text with names
 --   bool01    0 or 1
+--   yn        Y or N
 --   hextext   text encoded as hex digit pairs
+--   lat, lon  [d]ddmm.mmmm and a hemisphere field, in signed degrees
 --   values    all remaining fields as text
 --
 -- The FLARM definitions follow the FLARM data port ICD (FTD-012).
@@ -161,6 +163,85 @@ local SENTENCES = {
         { "unit", "Altitude unit", "code", { f = "Feet", F = "Feet", m = "Meters", M = "Meters" } },
         { "fix_dimension", "Fix dimension", "enum", { [1] = "No fix", [2] = "2D", [3] = "3D" } },
     } },
+    LXWP0 = { "LXNAV flight data", {
+        { "logger_running", "Logger running", "yn" },
+        { "true_airspeed", "True airspeed", "double", "km/h" },
+        { "pressure_altitude", "Pressure altitude", "double", "m" },
+        { "vario_1", "Vario sample 1", "double", "m/s" },
+        { "vario_2", "Vario sample 2", "double", "m/s" },
+        { "vario_3", "Vario sample 3", "double", "m/s" },
+        { "vario_4", "Vario sample 4", "double", "m/s" },
+        { "vario_5", "Vario sample 5", "double", "m/s" },
+        { "vario_6", "Vario sample 6", "double", "m/s" },
+        { "heading", "Heading", "double", "°" },
+        { "wind_direction", "Wind direction", "double", "°" },
+        { "wind_speed", "Wind speed", "double", "km/h" },
+    } },
+    LXWP1 = { "LXNAV device information", {
+        { "product", "Product", "string" },
+        { "serial", "Serial number", "string" },
+        { "software_version", "Software version", "string" },
+        { "hardware_version", "Hardware version", "string" },
+        { "license", "License", "string" },
+    } },
+    LXWP2 = { "LXNAV glide settings", {
+        { "mac_cready", "MacCready", "double", "m/s" },
+        { "ballast", "Ballast overload factor", "double" },
+        { "bugs", "Bugs", "double", "%" },
+        { "polar_a", "Polar a", "double" },
+        { "polar_b", "Polar b", "double" },
+        { "polar_c", "Polar c", "double" },
+        { "volume", "Volume", "double", "%" },
+    } },
+    LXWP3 = { "LXNAV vario settings", {
+        { "altitude_offset", "Altitude offset", "double", "ft" },
+        { "speed_command_mode", "Speed command mode", "enum", { [0] = "External switch",
+            [1] = "Circling", [2] = "Airspeed" } },
+        { "vario_filter", "Vario filter", "double", "s" },
+        { "te_filter", "TE filter", "double", "s" },
+        { "te_level", "TE level", "double", "%" },
+        { "vario_average", "Vario average", "double", "s" },
+        { "vario_range", "Vario range", "double" },
+        { "speed_command_deadband", "Speed command dead band", "double", "m/s" },
+        { "switch_mode", "Switch mode", "enum", { [0] = "Normal", [1] = "Inverted", [2] = "Taster" } },
+        { "speed_command_switch_speed", "Speed command switch speed", "double", "km/h" },
+        { "smart_diff", "Smart diff", "double", "m/s²" },
+        { "glider_name", "Glider name", "string" },
+        { "time_offset", "Time offset", "double", "h" },
+    } },
+    PLXVF = { "LXNAV vario fast data", {
+        { "time", "Device time", "double", "s" },
+        { "acceleration_x", "Acceleration X", "double", "g" },
+        { "acceleration_y", "Acceleration Y", "double", "g" },
+        { "acceleration_z", "Acceleration Z", "double", "g" },
+        { "vario", "Vario", "double", "m/s" },
+        { "indicated_airspeed", "Indicated airspeed", "double", "m/s" },
+        { "pressure_altitude", "Pressure altitude", "double", "m" },
+    } },
+    PLXVS = { "LXNAV vario slow data", {
+        { "outside_air_temperature", "Outside air temperature", "double", "°C" },
+        { "mode", "Mode", "enum", { [0] = "Vario", [1] = "Speed command" } },
+        { "supply_voltage", "Supply voltage", "double", "V" },
+        { "igc_pressure_altitude", "IGC pressure altitude", "double", "m" },
+        { "flap_position", "Flap position", "string" },
+    } },
+    PLXV0 = { "LXNAV vario setting", {
+        { "setting", "Setting", "string" },
+        { "direction", "Direction", "code", { R = "Read", W = "Write or answer" } },
+        { "value", "Value", "values" },
+    } },
+    PLXVC = { "LXNAV command", {
+        { "key", "Key", "string" },
+        { "message_type", "Message type", "code", { R = "Read", W = "Write", A = "Answer",
+            C = "Confirm", S = "Set" } },
+        { "value", "Value", "values" },
+    } },
+    PLXVTARG = { "LXNAV navigation target", {
+        { "name", "Name", "string" },
+        { "latitude", "Latitude", "lat" },
+        { "longitude", "Longitude", "lon" },
+        { "elevation", "Elevation", "double", "m" },
+    } },
 }
 
 local function make_field(abbrev, label, kind, extra)
@@ -174,7 +255,9 @@ local function make_field(abbrev, label, kind, extra)
         return ProtoField.uint16(abbrev, label, base.HEX, extra)
     elseif kind == "double" then
         return ProtoField.double(abbrev, extra and (label .. " [" .. extra .. "]") or label)
-    elseif kind == "bool01" then
+    elseif kind == "lat" or kind == "lon" then
+        return ProtoField.double(abbrev, label .. " [°]")
+    elseif kind == "bool01" or kind == "yn" then
         return ProtoField.bool(abbrev, label)
     else
         return ProtoField.string(abbrev, label)
@@ -246,6 +329,20 @@ local function range_of(tvb, field)
     return tvb(field[2], #field[1])
 end
 
+local function coordinate(value, hemisphere)
+    local magnitude = number(value)
+    if not magnitude or magnitude < 0 then
+        return nil
+    end
+    local degrees = math.floor(magnitude / 100)
+    local result = degrees + (magnitude - degrees * 100) / 60
+    if hemisphere == "N" or hemisphere == "E" then
+        return result
+    elseif hemisphere == "S" or hemisphere == "W" then
+        return -result
+    end
+end
+
 local function hex_text(value)
     if #value == 0 or #value % 2 ~= 0 or value:find("[^%x]") then
         return nil
@@ -262,7 +359,7 @@ local function add_field(tree, tvb, spec, fields, index)
     local field = fields[index]
     local text = field[1]
     local kind = spec[3]
-    if text == "" then
+    if text == "" and kind ~= "lat" and kind ~= "lon" then
         return 1
     end
     local range = range_of(tvb, field)
@@ -293,9 +390,26 @@ local function add_field(tree, tvb, spec, fields, index)
         else
             invalid(tree:add(spec.field, range, 0):set_text(spec[2] .. ": " .. text), text)
         end
-    elseif kind == "bool01" then
-        if text == "1" or text == "0" then
-            tree:add(spec.field, range, text == "1")
+    elseif kind == "lat" or kind == "lon" then
+        -- The value and its hemisphere field form one item.
+        local hemisphere = fields[index + 1] or { "", field[2] + #text }
+        if text == "" and hemisphere[1] == "" then
+            return 2
+        end
+        local length = hemisphere[2] + #hemisphere[1] - field[2]
+        local value = coordinate(text, hemisphere[1])
+        local whole = tvb(field[2], length)
+        if value then
+            tree:add(spec.field, whole, value)
+        else
+            invalid(tree:add(spec.field, whole, 0):set_text(spec[2] .. ": " .. whole:string()), whole:string())
+        end
+        return 2
+    elseif kind == "bool01" or kind == "yn" then
+        local yes = kind == "yn" and "Y" or "1"
+        local no = kind == "yn" and "N" or "0"
+        if text == yes or text == no then
+            tree:add(spec.field, range, text == yes)
         else
             invalid(tree:add(spec.field, range, false):set_text(spec[2] .. ": " .. text), text)
         end
@@ -389,7 +503,8 @@ end
 -- Decodes one proprietary sentence below `item`. `line` is the sentence
 -- without the line end. Returns false for a standard sentence.
 local function decode_proprietary(tvb, line, item)
-    local address = line:match("^%$(P%w+)")
+    -- LXNAV devices send $LXWPn without the "P" of a proprietary sentence.
+    local address = line:match("^%$(P%w+)") or line:match("^%$(LXWP%d)")
     if not address then
         return false
     end
