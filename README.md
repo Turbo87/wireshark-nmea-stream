@@ -31,12 +31,26 @@ Wireshark selects the plugin in these cases:
 Each direction of a TCP or UDP conversation is one stream. In an Upper PDU
 capture, each interface is one stream.
 
-The plugin gives each complete sentence to the built-in `nmea0183` dissector.
+The plugin gives each complete standard sentence to the built-in `nmea0183`
+dissector. It decodes the proprietary sentences in the list below and checks
+their checksums. It shows other proprietary sentences as a list of fields.
+
 Over TCP, Wireshark shows the reassembled segments of a sentence. For Upper PDU
 and UDP, these filters find packets where a sentence crosses a packet boundary:
 
 - `nmea0183_stream.partial`: the packet ends with an unfinished sentence.
 - `nmea0183_stream.continued_from`: a sentence started in an earlier packet.
+
+## Proprietary sentences
+
+| Address | Sentence |
+| --- | --- |
+| `$PGRMZ` | Garmin barometric altitude |
+
+The fields of a sentence are below `nmea0183_stream.<address>`. For example,
+`nmea0183_stream.pgrmz` finds all `$PGRMZ` sentences, and
+`nmea0183_stream.pgrmz.altitude > 1000` finds those above 1000 feet or meters.
+Values keep the units of the sentence.
 
 ## Tests
 

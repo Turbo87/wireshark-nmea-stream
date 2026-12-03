@@ -1,0 +1,9 @@
+# Proprietary sentences: the decoded Garmin $PGRMZ, an unknown address with
+# a generic decode, and checksum and value problems.
+$PGRMZ,4395,f,3*20\r\n
+$PGRMZ,1340,m,2,extra*71\r\n
+$PGRMZ,,,*7E\r\n
+$PGRMZ,abc,f,9*41\r\n
+$PGRMZ,4395,f,3*21\r\n
+$PGRMZ,4395,f,3\r\n
+$PXYZA,1,two,,4*23\r\n

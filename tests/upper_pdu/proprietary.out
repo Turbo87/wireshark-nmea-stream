@@ -1,0 +1,81 @@
+Frame 1
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PGRMZ,4395,f,3*20
+        $PGRMZ Garmin barometric altitude
+            Altitude: 4395
+            Altitude unit: f (Feet)
+            Fix dimension: 3D (3)
+
+Frame 2
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PGRMZ,1340,m,2,extra*71
+        $PGRMZ Garmin barometric altitude
+            Altitude: 1340
+            Altitude unit: m (Meters)
+            Fix dimension: 2D (2)
+            Field: extra
+
+Frame 3
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PGRMZ,,,*7E
+        $PGRMZ Garmin barometric altitude
+
+Frame 4
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PGRMZ,abc,f,9*41
+        $PGRMZ Garmin barometric altitude
+            Altitude: abc
+                [Expert Info (Warning/Malformed): Field value is not valid: abc]
+                    [Field value is not valid: abc]
+                    [Severity level: Warning]
+                    [Group: Malformed]
+            Altitude unit: f (Feet)
+            Fix dimension: Unknown (9)
+
+Frame 5
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PGRMZ,4395,f,3*21
+        [Expert Info (Warning/Checksum): Incorrect checksum 21, expected 20]
+            [Incorrect checksum 21, expected 20]
+            [Severity level: Warning]
+            [Group: Checksum]
+        $PGRMZ Garmin barometric altitude
+            Altitude: 4395
+            Altitude unit: f (Feet)
+            Fix dimension: 3D (3)
+
+Frame 6
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PGRMZ,4395,f,3
+        [Expert Info (Note/Protocol): Sentence has no checksum]
+            [Sentence has no checksum]
+            [Severity level: Note]
+            [Group: Protocol]
+        $PGRMZ Garmin barometric altitude
+            Altitude: 4395
+            Altitude unit: f (Feet)
+            Fix dimension: 3D (3)
+
+Frame 7
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PXYZA,1,two,,4*23
+        Proprietary address: PXYZA
+        Field: 1
+        Field: two
+        Field: 
+        Field: 4
+

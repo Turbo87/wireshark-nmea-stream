@@ -8,8 +8,12 @@
 --
 -- Upper PDU packets select the dissector with the dissector name
 -- "nmea0183_stream". A heuristic finds NMEA 0183 over TCP and UDP. "Decode As"
--- also offers the dissector for TCP and UDP ports. The dissector gives each
--- complete sentence to the built-in "nmea0183" dissector.
+-- also offers the dissector for TCP and UDP ports.
+--
+-- The dissector decodes the proprietary sentences in SENTENCES and shows
+-- other proprietary sentences as a list of text fields. It gives standard
+-- sentences to the built-in "nmea0183" dissector. Values keep the units of
+-- the wire format.
 
 set_plugin_info({
     version = "0.0.0",
@@ -28,12 +32,187 @@ proto.fields = { f_lines, f_continued, f_partial, f_sentence, f_fragment }
 
 local e_long_line = ProtoExpert.new("nmea0183_stream.long_line", "Unfinished sentence exceeds 1024 bytes",
     expert.group.MALFORMED, expert.severity.WARN)
-proto.experts = { e_long_line }
+local e_checksum = ProtoExpert.new("nmea0183_stream.bad_checksum", "Incorrect checksum",
+    expert.group.CHECKSUM, expert.severity.WARN)
+local e_no_checksum = ProtoExpert.new("nmea0183_stream.no_checksum", "Sentence has no checksum",
+    expert.group.PROTOCOL, expert.severity.NOTE)
+local e_bad_value = ProtoExpert.new("nmea0183_stream.bad_value", "Field value is not valid",
+    expert.group.MALFORMED, expert.severity.WARN)
+proto.experts = { e_long_line, e_checksum, e_no_checksum, e_bad_value }
 
 local interface_id = Field.new("frame.interface_id")
 local nmea0183 = Dissector.get("nmea0183")
 
 local MAX_PENDING = 1024
+
+---------------------------------------------------------------------------
+-- Proprietary sentence definitions
+---------------------------------------------------------------------------
+
+-- Field kinds:
+--   enum      decimal integer with names
+--   double    decimal number, `extra` is the unit
+--   code      text with names
+local SENTENCES = {
+    PGRMZ = { "Garmin barometric altitude", {
+        { "altitude", "Altitude", "double" },
+        { "unit", "Altitude unit", "code", { f = "Feet", F = "Feet", m = "Meters", M = "Meters" } },
+        { "fix_dimension", "Fix dimension", "enum", { [1] = "No fix", [2] = "2D", [3] = "3D" } },
+    } },
+}
+
+local function make_field(abbrev, label, kind, extra)
+    if kind == "enum" then
+        return ProtoField.uint8(abbrev, label, base.DEC, extra)
+    elseif kind == "double" then
+        return ProtoField.double(abbrev, extra and (label .. " [" .. extra .. "]") or label)
+    else
+        return ProtoField.string(abbrev, label)
+    end
+end
+
+-- Registers the fields of each sentence below "nmea0183_stream.<address>",
+-- so that a filter such as `nmea0183_stream.pgrmz` selects one sentence type.
+for address, definition in pairs(SENTENCES) do
+    local prefix = "nmea0183_stream." .. address:lower()
+    definition.field = ProtoField.none(prefix, "$" .. address .. " " .. definition[1])
+    table.insert(proto.fields, definition.field)
+    for _, spec in ipairs(definition[2]) do
+        spec.field = make_field(prefix .. "." .. spec[1], spec[2], spec[3], spec[4])
+        table.insert(proto.fields, spec.field)
+    end
+end
+
+local f_address = ProtoField.string("nmea0183_stream.proprietary.address", "Proprietary address")
+local f_value = ProtoField.string("nmea0183_stream.proprietary.field", "Field")
+table.insert(proto.fields, f_address)
+table.insert(proto.fields, f_value)
+
+---------------------------------------------------------------------------
+-- Field decoding
+---------------------------------------------------------------------------
+
+local function number(text)
+    if not text:match("^[+-]?%d*%.?%d*$") or not text:match("%d") then
+        return nil
+    end
+    return tonumber(text)
+end
+
+-- Splits `body` into fields. Each field is { text, offset } with the offset
+-- in the sentence buffer.
+local function split_fields(body, body_offset)
+    local fields = {}
+    local start = 1
+    while true do
+        local comma = body:find(",", start, true)
+        local stop = comma and comma - 1 or #body
+        table.insert(fields, { body:sub(start, stop), body_offset + start - 1 })
+        if not comma then
+            return fields
+        end
+        start = comma + 1
+    end
+end
+
+local function range_of(tvb, field)
+    return tvb(field[2], #field[1])
+end
+
+local function invalid(item, text)
+    item:add_proto_expert_info(e_bad_value, "Field value is not valid: " .. text)
+end
+
+-- Adds one field.
+local function add_field(tree, tvb, spec, field)
+    local text = field[1]
+    local kind = spec[3]
+    if text == "" then
+        return
+    end
+    local range = range_of(tvb, field)
+
+    if kind == "enum" then
+        local value = number(text)
+        if value and value >= 0 and value == math.floor(value) and value <= 0xFF then
+            tree:add(spec.field, range, value)
+        else
+            invalid(tree:add(spec.field, range, 0):set_text(spec[2] .. ": " .. text), text)
+        end
+    elseif kind == "double" then
+        local value = number(text)
+        if value then
+            tree:add(spec.field, range, value)
+        else
+            invalid(tree:add(spec.field, range, 0):set_text(spec[2] .. ": " .. text), text)
+        end
+    elseif kind == "code" then
+        local item = tree:add(spec.field, range, text)
+        local meaning = spec[4][text]
+        if meaning then
+            item:append_text(" (" .. meaning .. ")")
+        end
+    else
+        tree:add(spec.field, range, text)
+    end
+end
+
+local function xor_checksum(text)
+    local sum = 0
+    for i = 1, #text do
+        sum = sum ~ text:byte(i)
+    end
+    return sum
+end
+
+-- Decodes one proprietary sentence below `item`. `line` is the sentence
+-- without the line end. Returns false for a standard sentence.
+local function decode_proprietary(tvb, line, item)
+    local address = line:match("^%$(P%w+)")
+    if not address then
+        return false
+    end
+
+    local star = line:find("*", 1, true)
+    local body_end = star and star - 1 or #line
+    local declared = star and line:sub(star + 1, star + 2) or ""
+    if declared ~= "" then
+        local expected = string.format("%02X", xor_checksum(line:sub(2, body_end)))
+        if declared:upper() ~= expected then
+            item:add_proto_expert_info(e_checksum,
+                "Incorrect checksum " .. declared .. ", expected " .. expected)
+        end
+    else
+        item:add_proto_expert_info(e_no_checksum)
+    end
+
+    local address_end = line:find(",", 1, true)
+    local fields = {}
+    if address_end and address_end <= body_end then
+        fields = split_fields(line:sub(address_end + 1, body_end), address_end)
+    end
+
+    local definition = SENTENCES[address]
+    if not definition then
+        item:add(f_address, tvb(1, #address), address)
+        for _, field in ipairs(fields) do
+            item:add(f_value, range_of(tvb, field), field[1])
+        end
+        return true
+    end
+
+    local subtree = item:add(definition.field, tvb(0, #line))
+    local specs = definition[2]
+    for index, field in ipairs(fields) do
+        local spec = specs[index]
+        if spec then
+            add_field(subtree, tvb, spec, field)
+        elseif field[1] ~= "" then
+            subtree:add(f_value, range_of(tvb, field), field[1])
+        end
+    end
+    return true
+end
 
 -- Decodes complete lines. `lines` holds { tvb, prefix_frame } entries.
 local function decode_lines(lines, pinfo, tree, subtree)
@@ -45,8 +224,10 @@ local function decode_lines(lines, pinfo, tree, subtree)
         end
         local text = sentence_tvb:raw():gsub("[\r\n]+$", "")
         if text:match("^[$!]") then
-            subtree:add(f_sentence, sentence_tvb(0, #text), text)
-            nmea0183:call(sentence_tvb, pinfo, tree)
+            local item = subtree:add(f_sentence, sentence_tvb(0, #text), text)
+            if not decode_proprietary(sentence_tvb, text, item) then
+                nmea0183:call(sentence_tvb, pinfo, tree)
+            end
             table.insert(names, text:match("^[$!]([^,*]*)") or "?")
         elseif #text > 0 then
             subtree:add(f_fragment, sentence_tvb(0, #text), text)
@@ -201,14 +382,6 @@ function proto.dissector(tvb, pinfo, tree)
         return dissect_reassembled(tvb, pinfo, tree)
     end
     return dissect_buffered(tvb, pinfo, tree)
-end
-
-local function xor_checksum(text)
-    local sum = 0
-    for i = 1, #text do
-        sum = sum ~ text:byte(i)
-    end
-    return sum
 end
 
 -- Accepts a TCP or UDP conversation when the payload holds a sentence with a
