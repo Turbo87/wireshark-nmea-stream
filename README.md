@@ -6,6 +6,33 @@ A Wireshark plugin for NMEA 0183 data that arrives as a byte stream.
 - Decodes every sentence in a packet, not only the first.
 - Works over TCP, UDP, and serial captures.
 
+## Install
+
+The plugin needs Wireshark 4.4 or later, because it uses the built-in
+`nmea0183` dissector.
+
+Copy `nmea_stream.lua` to the personal Lua plugins folder. `tshark -G folders`
+shows this folder, for example `~/.local/lib/wireshark/plugins/`. To use the
+plugin once, run `tshark -X lua_script:nmea_stream.lua -r capture.pcapng`.
+
+## Use
+
+In an Upper PDU capture (`LINKTYPE_WIRESHARK_UPPER_PDU`), a packet selects the
+plugin with the dissector name `nmea0183_stream`. Each interface is one stream.
+
+The plugin gives each complete sentence to the built-in `nmea0183` dissector.
+These filters find packets where a sentence crosses a packet boundary:
+
+- `nmea0183_stream.partial`: the packet ends with an unfinished sentence.
+- `nmea0183_stream.continued_from`: a sentence started in an earlier packet.
+
+## Tests
+
+`tests/run.sh` builds a capture from each test case in `tests/`, decodes it with
+`tshark`, and compares the result with the `.out` file. It needs `tshark`,
+`text2pcap`, and `mergecap`. Run `UPDATE=1 tests/run.sh` to replace the `.out`
+files.
+
 ## License
 
 Licensed under either of

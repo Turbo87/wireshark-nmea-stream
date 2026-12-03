@@ -1,0 +1,6 @@
+# A sentence starts in packet 1, continues in packet 2, and ends in packet 3.
+# Packet 3 also holds the start of the next sentence.
+$GPRMC,134749.60,A,4857.88170,
+N,00705.83929,E,35.9,270.6,
+281224,,,D*61\r\n$GPGGA,134749.60,4857.88170,
+N,00705.83929,E,2,25,1.00,1452.0,M,47.2,M,,*63\r\n
