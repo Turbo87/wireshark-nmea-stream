@@ -22,10 +22,10 @@ NMEA 0183 stream
             GPS status: 3D fix, airborne (2)
             Power OK: True
             Alarm level: Important (10-15 s to impact) (2)
-            Relative bearing [°]: -30
+            Relative bearing: -30°
             Alarm type: Aircraft (0x02)
-            Relative vertical [m]: -46
-            Relative distance [m]: 355
+            Relative vertical: -46 m
+            Relative distance: 355 m
             ID: DD8F12
 
 Frame 3
@@ -66,15 +66,15 @@ NMEA 0183 stream
     Sentence: $PFLAA,0,-1540,-1020,-1126,1,39103C!FJLKN,93,0,33,4.9,8*63
         $PFLAA FLARM traffic target
             Alarm level: No alarm (0)
-            Relative north [m]: -1540
-            Relative east [m]: -1020
-            Relative vertical [m]: -1126
+            Relative north: -1540 m
+            Relative east: -1020 m
+            Relative vertical: -1126 m
             ID type: ICAO (1)
             ID: 39103C!FJLKN
-            Track [°]: 93
-            Turn rate [°/s]: 0
-            Ground speed [m/s]: 33
-            Climb rate [m/s]: 4.9
+            Track: 93°
+            Turn rate: 0°/s
+            Ground speed: 33 m/s
+            Climb rate: 4.9 m/s
             Aircraft type: Piston aircraft (0x08)
 
 Frame 6
@@ -84,19 +84,19 @@ NMEA 0183 stream
     Sentence: $PFLAA,2,-120,250,30,2,DD8F12,180,-2.5,30.1,-1.2,1,0,0,-81.5*22
         $PFLAA FLARM traffic target
             Alarm level: Important (10-15 s to impact) (2)
-            Relative north [m]: -120
-            Relative east [m]: 250
-            Relative vertical [m]: 30
+            Relative north: -120 m
+            Relative east: 250 m
+            Relative vertical: 30 m
             ID type: FLARM (2)
             ID: DD8F12
-            Track [°]: 180
-            Turn rate [°/s]: -2.5
-            Ground speed [m/s]: 30.1
-            Climb rate [m/s]: -1.2
+            Track: 180°
+            Turn rate: -2.5°/s
+            Ground speed: 30.1 m/s
+            Climb rate: -1.2 m/s
             Aircraft type: Glider (0x01)
             No-track: False
             Source: FLARM (0)
-            RSSI [dBm]: -81.5
+            RSSI: -81.5 dBm
 
 Frame 7
 EXPORTED_PDU
@@ -109,9 +109,9 @@ NMEA 0183 stream
                     [Field value is not valid: x]
                     [Severity level: Warning]
                     [Group: Malformed]
-            Relative north [m]: 10
-            Relative east [m]: 20
-            Relative vertical [m]: 30
+            Relative north: 10 m
+            Relative east: 20 m
+            Relative vertical: 30 m
             ID type: ICAO (1)
             ID: DD8F12
             Aircraft type: G
@@ -249,8 +249,8 @@ NMEA 0183 stream
             Power state: 4
             Power level: 28
             Battery: 0
-            External voltage [V]: 13.06
-            Operating temperature [°C]: 37.8
+            External voltage: 13.06 V
+            Operating temperature: 37.8°C
 
 Frame 20
 EXPORTED_PDU
