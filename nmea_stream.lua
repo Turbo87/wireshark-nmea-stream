@@ -159,6 +159,8 @@ local SENTENCES = {
     } },
     -- decode_pflal() decodes the free-form text of $PFLAL.
     PFLAL = { "FLARM debug message", {} },
+    -- decode_pov() decodes the type and value pairs of $POV.
+    POV = { "OpenVario data", {} },
     PGRMZ = { "Garmin barometric altitude", {
         { "altitude", "Altitude", "double" },
         { "unit", "Altitude unit", "code", { f = "Feet", F = "Feet", m = "Meters", M = "Meters" } },
@@ -286,6 +288,67 @@ for address, definition in pairs(SENTENCES) do
     definition.field = ProtoField.none(prefix, "$" .. address .. " " .. definition[1])
     table.insert(proto.fields, definition.field)
     register_specs(prefix, definition[2])
+end
+
+local function axes(name, label, unit)
+    return {
+        { name .. ".x", label .. " X", "double", unit },
+        { name .. ".y", label .. " Y", "double", unit },
+        { name .. ".z", label .. " Z", "double", unit },
+    }
+end
+
+local function polar(name, label)
+    return {
+        { name .. ".a", label .. " a", "double" },
+        { name .. ".b", label .. " b", "double" },
+        { name .. ".c", label .. " c", "double" },
+    }
+end
+
+-- Values of each $POV datapoint type. The definitions follow the OpenVario
+-- protocol 1.5. Humidity is from earlier versions and XCSoar still reads it.
+local POV_VALUES = {
+    E = { { "te_vario", "TE vario", "double", "m/s" } },
+    e = { { "vario", "Uncompensated vario", "double", "m/s" } },
+    H = { { "humidity", "Relative humidity", "double", "%" } },
+    P = { { "static_pressure", "Static pressure", "double", "hPa" } },
+    Q = { { "dynamic_pressure", "Dynamic pressure", "double", "Pa" } },
+    R = { { "total_pressure", "Total pressure", "double", "hPa" } },
+    S = { { "true_airspeed", "True airspeed", "double", "km/h" } },
+    T = { { "temperature", "Temperature", "double", "°C" } },
+    V = { { "battery_voltage", "Battery voltage", "double", "V" } },
+    L = { { "g_load", "G-load", "double", "g" } },
+    A = axes("acceleration", "Acceleration", "m/s²"),
+    a = axes("unaligned_acceleration", "Unaligned acceleration", "m/s²"),
+    G = axes("angular_rate", "Angular rate", "°/s"),
+    g = axes("unaligned_angular_rate", "Unaligned angular rate", "°/s"),
+}
+
+local POV_SETTINGS = { MC = "MacCready", WL = "Wing load", BU = "Bugs",
+    RPO = "Real polar", IPO = "Ideal polar" }
+local POV_COMMAND = { "command", "Command", "code", { VU = "Vario volume up",
+    VD = "Vario volume down", VM = "Mute vario", MC = "Set MacCready",
+    WL = "Set wing load", BU = "Set bugs", RPO = "Real polar", IPO = "Ideal polar",
+    NA = "Not available" } }
+local POV_QUERY = { "query", "Query", "code", POV_SETTINGS }
+
+-- Parameters of each $POV command.
+local POV_COMMANDS = {
+    MC = { { "command.mac_cready", "MacCready", "double", "m/s" } },
+    WL = { { "command.wing_load", "Wing load factor", "double" } },
+    BU = { { "command.bugs", "Bugs", "double" } },
+    RPO = polar("command.real_polar", "Real polar"),
+    IPO = polar("command.ideal_polar", "Ideal polar"),
+    NA = { { "command.unavailable", "Unavailable setting", "code", POV_SETTINGS } },
+}
+
+register_specs("nmea0183_stream.pov", { POV_COMMAND, POV_QUERY })
+for _, specs in pairs(POV_VALUES) do
+    register_specs("nmea0183_stream.pov", specs)
+end
+for _, specs in pairs(POV_COMMANDS) do
+    register_specs("nmea0183_stream.pov", specs)
 end
 
 local pflal_fields = {
@@ -461,6 +524,31 @@ local function add_specs(tree, tvb, specs, fields, index)
     return index
 end
 
+-- Decodes the datapoints, commands, and queries of $POV. Returns the index of
+-- the first field that it leaves undecoded. A command ends the sentence. The
+-- value count of an unknown type is unknown, so the decoding stops there.
+local function decode_pov(tree, tvb, fields)
+    local index = 1
+    while index <= #fields do
+        local key = fields[index][1]
+        if key == "?" then
+            for i = index + 1, #fields do
+                add_field(tree, tvb, POV_QUERY, fields, i)
+            end
+            return #fields + 1
+        elseif key == "C" then
+            local command = fields[index + 1]
+            local params = command and POV_COMMANDS[command[1]] or {}
+            return add_specs(tree, tvb, { POV_COMMAND, table.unpack(params) }, fields, index + 1)
+        elseif POV_VALUES[key] then
+            index = add_specs(tree, tvb, POV_VALUES[key], fields, index + 1)
+        else
+            return index
+        end
+    end
+    return index
+end
+
 -- Decodes the text of $PFLAL. FLARM devices send configuration changes, the
 -- own ID, and power state in this sentence. Other text shows as a message.
 local function decode_pflal(tree, tvb, fields)
@@ -566,7 +654,12 @@ local function decode_proprietary(tvb, line, item)
         decode_pflal(subtree, tvb, fields)
         return true
     end
-    local index = add_specs(subtree, tvb, definition[2], fields, 1)
+    local index
+    if address == "POV" then
+        index = decode_pov(subtree, tvb, fields)
+    else
+        index = add_specs(subtree, tvb, definition[2], fields, 1)
+    end
     for i = index, #fields do
         if fields[i][1] ~= "" then
             subtree:add(f_value, range_of(tvb, fields[i]), fields[i][1])

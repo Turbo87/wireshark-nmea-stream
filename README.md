@@ -74,12 +74,14 @@ connections.
 | `$PLXV0` | LXNAV vario setting |
 | `$PLXVC` | LXNAV command |
 | `$PLXVTARG` | LXNAV navigation target |
+| `$POV` | OpenVario sensor data, commands, and queries |
 
 The fields of a sentence are below `nmea0183_stream.<address>`. For example,
 `nmea0183_stream.pflaa` finds all `$PFLAA` sentences, and
 `nmea0183_stream.pflaa.id == "DD8F12"` finds the reports of one aircraft. Values
 keep the units of the sentence. The FLARM definitions follow the FLARM data
-port ICD (FTD-012).
+port ICD (FTD-012). The OpenVario definitions follow the OpenVario protocol
+1.5.
 
 ## Tests
 
