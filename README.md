@@ -41,6 +41,13 @@ and UDP, these filters find packets where a sentence crosses a packet boundary:
 - `nmea0183_stream.partial`: the packet ends with an unfinished sentence.
 - `nmea0183_stream.continued_from`: a sentence started in an earlier packet.
 
+## Example
+
+[`example.pcapng`](example.pcapng) holds eight minutes of a flight with two
+TCP connections. `192.168.4.10:2000` sends the FLARM sentences, and
+`192.168.4.11:2000` sends all other sentences. The heuristic finds both
+connections.
+
 ## Proprietary sentences
 
 | Address | Sentence |
