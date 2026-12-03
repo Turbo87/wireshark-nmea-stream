@@ -81,11 +81,11 @@ port ICD (FTD-012).
 
 ## Tests
 
-`tests/run.sh` builds a capture from each test case in `tests/`, decodes it with
-`tshark`, and compares the result with the `.out` file. A `.2.out` file holds
-the expected two-pass decode when it differs. The script needs `tshark`,
-`text2pcap`, and `mergecap`. Run `UPDATE=1 tests/run.sh` to replace the `.out`
-files.
+`uv run pytest` builds a capture from each test case in `tests/`, decodes it
+with `tshark`, and compares the result with the `.out` file. A `.2.out` file
+holds the expected two-pass decode when it differs. The tests need
+[uv](https://docs.astral.sh/uv/), `tshark`, `text2pcap`, and `mergecap`. Run
+`UPDATE=1 uv run pytest` to replace the `.out` files.
 
 ## License
 
