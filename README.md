@@ -45,12 +45,21 @@ and UDP, these filters find packets where a sentence crosses a packet boundary:
 
 | Address | Sentence |
 | --- | --- |
+| `$PFLAU` | FLARM status and threat |
+| `$PFLAA` | FLARM traffic target |
+| `$PFLAE` | FLARM self-test result and errors |
+| `$PFLAJ` | FLARM flight and IGC recording state |
+| `$PFLAC` | FLARM configuration |
+| `$PFLAV` | FLARM version |
+| `$PFLAM` | FLARM messaging |
+| `$PFLAL` | FLARM debug message |
 | `$PGRMZ` | Garmin barometric altitude |
 
 The fields of a sentence are below `nmea0183_stream.<address>`. For example,
-`nmea0183_stream.pgrmz` finds all `$PGRMZ` sentences, and
-`nmea0183_stream.pgrmz.altitude > 1000` finds those above 1000 feet or meters.
-Values keep the units of the sentence.
+`nmea0183_stream.pflaa` finds all `$PFLAA` sentences, and
+`nmea0183_stream.pflaa.id == "DD8F12"` finds the reports of one aircraft. Values
+keep the units of the sentence. The FLARM definitions follow the FLARM data
+port ICD (FTD-012).
 
 ## Tests
 

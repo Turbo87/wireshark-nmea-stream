@@ -49,11 +49,113 @@ local MAX_PENDING = 1024
 -- Proprietary sentence definitions
 ---------------------------------------------------------------------------
 
+local ALARM_LEVEL = { [0] = "No alarm", [1] = "Low (15-20 s to impact)",
+    [2] = "Important (10-15 s to impact)", [3] = "Urgent (0-10 s to impact)" }
+local ID_TYPE = { [0] = "Random", [1] = "ICAO", [2] = "FLARM" }
+local AIRCRAFT_TYPE = { [0x0] = "Unknown", [0x1] = "Glider", [0x2] = "Tow plane",
+    [0x3] = "Helicopter", [0x4] = "Skydiver", [0x5] = "Drop plane", [0x6] = "Hang glider",
+    [0x7] = "Paraglider", [0x8] = "Piston aircraft", [0x9] = "Jet aircraft", [0xA] = "Unknown",
+    [0xB] = "Balloon", [0xC] = "Airship", [0xD] = "UAV", [0xF] = "Static obstacle" }
+
 -- Field kinds:
+--   uint      decimal integer
 --   enum      decimal integer with names
+--   hexenum   hexadecimal integer up to FF with names
+--   hexcode   hexadecimal integer up to FFFF with names
 --   double    decimal number, `extra` is the unit
+--   string    text
 --   code      text with names
+--   bool01    0 or 1
+--   hextext   text encoded as hex digit pairs
+--   values    all remaining fields as text
+--
+-- The FLARM definitions follow the FLARM data port ICD (FTD-012).
 local SENTENCES = {
+    PFLAU = { "FLARM status and threat", {
+        { "rx_count", "Received devices", "uint" },
+        { "tx_ok", "Transmission OK", "bool01" },
+        { "gps_status", "GPS status", "enum", { [0] = "No fix", [1] = "3D fix, on ground", [2] = "3D fix, airborne" } },
+        { "power_ok", "Power OK", "bool01" },
+        { "alarm_level", "Alarm level", "enum", ALARM_LEVEL },
+        { "relative_bearing", "Relative bearing", "double", "°" },
+        { "alarm_type", "Alarm type", "hexenum", { [0x0] = "None", [0x2] = "Aircraft",
+            [0x3] = "Obstacle", [0x4] = "Traffic advisory" } },
+        { "relative_vertical", "Relative vertical", "double", "m" },
+        { "relative_distance", "Relative distance", "double", "m" },
+        { "id", "ID", "string" },
+    } },
+    PFLAA = { "FLARM traffic target", {
+        { "alarm_level", "Alarm level", "enum", ALARM_LEVEL },
+        { "relative_north", "Relative north", "double", "m" },
+        { "relative_east", "Relative east", "double", "m" },
+        { "relative_vertical", "Relative vertical", "double", "m" },
+        { "id_type", "ID type", "enum", ID_TYPE },
+        { "id", "ID", "string" },
+        { "track", "Track", "double", "°" },
+        { "turn_rate", "Turn rate", "double", "°/s" },
+        { "ground_speed", "Ground speed", "double", "m/s" },
+        { "climb_rate", "Climb rate", "double", "m/s" },
+        { "aircraft_type", "Aircraft type", "hexenum", AIRCRAFT_TYPE },
+        { "no_track", "No-track", "bool01" },
+        { "source", "Source", "enum", { [0] = "FLARM", [1] = "ADS-B", [3] = "ADS-R", [4] = "TIS-B", [6] = "Mode-S" } },
+        { "rssi", "RSSI", "double", "dBm" },
+    } },
+    PFLAE = { "FLARM self-test result and errors", {
+        { "query_type", "Query type", "code", { R = "Request", A = "Answer" } },
+        { "severity", "Severity", "enum", { [0] = "No error", [1] = "Information only",
+            [2] = "Functionality may be reduced", [3] = "Fatal problem" } },
+        { "error_code", "Error code", "hexcode", {
+            [0x0] = "None", [0x11] = "Firmware expired", [0x12] = "Firmware update error",
+            [0x21] = "Power", [0x22] = "UI error", [0x23] = "Audio error", [0x24] = "ADC error",
+            [0x25] = "SD card error", [0x26] = "USB error", [0x27] = "LED error",
+            [0x28] = "EEPROM error", [0x29] = "General hardware error",
+            [0x2A] = "Transponder receiver Mode-C/S/ADS-B unserviceable",
+            [0x2B] = "EEPROM error", [0x2C] = "GPIO error",
+            [0x31] = "GPS communication", [0x32] = "Configuration of GPS module",
+            [0x33] = "GPS antenna", [0x41] = "RF communication",
+            [0x42] = "Another FLARM device with the same radio ID",
+            [0x43] = "Wrong ICAO 24-bit address or radio ID", [0x51] = "Communication",
+            [0x61] = "Flash memory", [0x71] = "Pressure sensor",
+            [0x81] = "Obstacle database", [0x82] = "Obstacle database expired",
+            [0x91] = "Flight recorder", [0x93] = "Engine-noise recording not possible",
+            [0x94] = "Range analyzer", [0xA1] = "Configuration error",
+            [0xB1] = "Invalid obstacle database license", [0xB2] = "Invalid IGC feature license",
+            [0xB3] = "Invalid AUD feature license", [0xB4] = "Invalid ENL feature license",
+            [0xB5] = "Invalid RFB feature license", [0xB6] = "Invalid TIS feature license",
+            [0xF1] = "Other", [0x100] = "Generic error", [0x101] = "Flash file system error",
+            [0x110] = "Failure updating firmware of external display",
+            [0x120] = "Device is operated outside the designated region" } },
+        { "message", "Message", "string" },
+    } },
+    PFLAJ = { "FLARM flight and IGC recording state", {
+        { "query_type", "Query type", "code", { R = "Request", A = "Answer" } },
+        { "flight_state", "Flight state", "enum", { [0] = "On ground", [1] = "In flight" } },
+        { "flight_recorder_state", "Flight recorder state", "enum", { [0] = "Off",
+            [1] = "Recording", [2] = "Barometric recording only" } },
+        { "tisb_adsr_client_status", "TIS-B/ADS-R client status", "enum", {
+            [0] = "TIS-B/ADS-R unavailable", [1] = "Receiving TIS-B/ADS-R service" } },
+    } },
+    PFLAC = { "FLARM configuration", {
+        { "query_type", "Query type", "code", { R = "Read", S = "Set", A = "Answer" } },
+        { "item", "Item", "string" },
+        { "value", "Value", "values" },
+    } },
+    PFLAV = { "FLARM version", {
+        { "query_type", "Query type", "code", { R = "Request", A = "Answer" } },
+        { "hardware_version", "Hardware version", "string" },
+        { "firmware_version", "Firmware version", "string" },
+        { "obstacle_database_version", "Obstacle database version", "string" },
+    } },
+    PFLAM = { "FLARM messaging", {
+        { "message_kind", "Message kind", "code", { U = "Unsolicited identity" } },
+        { "id_type", "ID type", "enum", ID_TYPE },
+        { "id", "ID", "string" },
+        { "message_type", "Message type", "code", { AREG = "Registration",
+            PNAME = "Pilot name", ATYPE = "Aircraft type", ACALL = "Callsign" } },
+        { "identity", "Identity", "hextext" },
+    } },
+    -- decode_pflal() decodes the free-form text of $PFLAL.
+    PFLAL = { "FLARM debug message", {} },
     PGRMZ = { "Garmin barometric altitude", {
         { "altitude", "Altitude", "double" },
         { "unit", "Altitude unit", "code", { f = "Feet", F = "Feet", m = "Meters", M = "Meters" } },
@@ -62,10 +164,18 @@ local SENTENCES = {
 }
 
 local function make_field(abbrev, label, kind, extra)
-    if kind == "enum" then
+    if kind == "uint" then
+        return ProtoField.uint32(abbrev, label)
+    elseif kind == "enum" then
         return ProtoField.uint8(abbrev, label, base.DEC, extra)
+    elseif kind == "hexenum" then
+        return ProtoField.uint8(abbrev, label, base.HEX, extra)
+    elseif kind == "hexcode" then
+        return ProtoField.uint16(abbrev, label, base.HEX, extra)
     elseif kind == "double" then
         return ProtoField.double(abbrev, extra and (label .. " [" .. extra .. "]") or label)
+    elseif kind == "bool01" then
+        return ProtoField.bool(abbrev, label)
     else
         return ProtoField.string(abbrev, label)
     end
@@ -81,6 +191,23 @@ for address, definition in pairs(SENTENCES) do
         spec.field = make_field(prefix .. "." .. spec[1], spec[2], spec[3], spec[4])
         table.insert(proto.fields, spec.field)
     end
+end
+
+local pflal_fields = {
+    time = ProtoField.string("nmea0183_stream.pflal.time", "Time (UTC)"),
+    message = ProtoField.string("nmea0183_stream.pflal.message", "Message"),
+    config_key = ProtoField.string("nmea0183_stream.pflal.config.key", "Configuration key"),
+    config_value = ProtoField.string("nmea0183_stream.pflal.config.value", "Configuration value"),
+    own_id_type = ProtoField.uint8("nmea0183_stream.pflal.own_id.id_type", "Own ID type", base.DEC, ID_TYPE),
+    own_id = ProtoField.string("nmea0183_stream.pflal.own_id.id", "Own ID"),
+    state = ProtoField.int32("nmea0183_stream.pflal.power.state", "Power state"),
+    level = ProtoField.int32("nmea0183_stream.pflal.power.level", "Power level"),
+    battery = ProtoField.double("nmea0183_stream.pflal.power.battery", "Battery"),
+    external_voltage = ProtoField.double("nmea0183_stream.pflal.power.external_voltage", "External voltage [V]"),
+    temperature = ProtoField.double("nmea0183_stream.pflal.power.temperature", "Operating temperature [°C]"),
+}
+for _, field in pairs(pflal_fields) do
+    table.insert(proto.fields, field)
 end
 
 local f_address = ProtoField.string("nmea0183_stream.proprietary.address", "Proprietary address")
@@ -119,23 +246,43 @@ local function range_of(tvb, field)
     return tvb(field[2], #field[1])
 end
 
+local function hex_text(value)
+    if #value == 0 or #value % 2 ~= 0 or value:find("[^%x]") then
+        return nil
+    end
+    return (value:gsub("%x%x", function(pair) return string.char(tonumber(pair, 16)) end))
+end
+
 local function invalid(item, text)
     item:add_proto_expert_info(e_bad_value, "Field value is not valid: " .. text)
 end
 
--- Adds one field.
-local function add_field(tree, tvb, spec, field)
+-- Adds the field at `index`. Returns the number of consumed wire fields.
+local function add_field(tree, tvb, spec, fields, index)
+    local field = fields[index]
     local text = field[1]
     local kind = spec[3]
     if text == "" then
-        return
+        return 1
     end
     local range = range_of(tvb, field)
 
-    if kind == "enum" then
+    if kind == "uint" or kind == "enum" then
         local value = number(text)
-        if value and value >= 0 and value == math.floor(value) and value <= 0xFF then
+        local max = kind == "enum" and 0xFF or 0xFFFFFFFF
+        if value and value >= 0 and value == math.floor(value) and value <= max then
             tree:add(spec.field, range, value)
+        else
+            invalid(tree:add(spec.field, range, 0):set_text(spec[2] .. ": " .. text), text)
+        end
+    elseif kind == "hexenum" or kind == "hexcode" then
+        local value = text:match("^%x+$") and tonumber(text, 16)
+        if value and value <= (kind == "hexenum" and 0xFF or 0xFFFF) then
+            local item = tree:add(spec.field, range, value)
+            -- FLARM alarm types from 0x10 to 0xFF are Alert Zones.
+            if spec[1] == "alarm_type" and value >= 0x10 then
+                item:append_text(" (Alert Zone)")
+            end
         else
             invalid(tree:add(spec.field, range, 0):set_text(spec[2] .. ": " .. text), text)
         end
@@ -146,14 +293,88 @@ local function add_field(tree, tvb, spec, field)
         else
             invalid(tree:add(spec.field, range, 0):set_text(spec[2] .. ": " .. text), text)
         end
+    elseif kind == "bool01" then
+        if text == "1" or text == "0" then
+            tree:add(spec.field, range, text == "1")
+        else
+            invalid(tree:add(spec.field, range, false):set_text(spec[2] .. ": " .. text), text)
+        end
     elseif kind == "code" then
         local item = tree:add(spec.field, range, text)
         local meaning = spec[4][text]
         if meaning then
             item:append_text(" (" .. meaning .. ")")
         end
+    elseif kind == "hextext" then
+        local decoded = hex_text(text)
+        if decoded then
+            tree:add(spec.field, range, decoded)
+        else
+            invalid(tree:add(spec.field, range, text), text)
+        end
+    elseif kind == "values" then
+        for i = index, #fields do
+            tree:add(spec.field, range_of(tvb, fields[i]), fields[i][1])
+        end
+        return #fields - index + 1
     else
         tree:add(spec.field, range, text)
+    end
+    return 1
+end
+
+-- Decodes the text of $PFLAL. FLARM devices send configuration changes, the
+-- own ID, and power state in this sentence. Other text shows as a message.
+local function decode_pflal(tree, tvb, fields)
+    local field = fields[1]
+    if not field then
+        return
+    end
+    local text, offset = field[1], field[2]
+    local f = pflal_fields
+    local time = text:match("^(%d%d)(%d%d)(%d%d)")
+    if not time then
+        tree:add(f.message, range_of(tvb, field), text)
+        return
+    end
+    local hh, mm, ss = text:sub(1, 2), text:sub(3, 4), text:sub(5, 6)
+    tree:add(f.time, tvb(offset, 6), hh .. ":" .. mm .. ":" .. ss)
+    local payload = text:sub(7)
+    local payload_offset = offset + 6
+    local function sub(from, to)
+        return tvb(payload_offset + from - 1, to - from + 1)
+    end
+
+    local key_start, key_stop, value_start = payload:match("^07()%S+()%s()")
+    if key_start then
+        tree:add(f.config_key, sub(key_start, key_stop - 1), payload:sub(key_start, key_stop - 1))
+        if value_start <= #payload then
+            tree:add(f.config_value, sub(value_start, #payload), payload:sub(value_start))
+        end
+        return
+    end
+
+    local type_start, id_type, id_start, id = payload:match("^ID%s+()(%d+)%s+()(%S+)")
+    if type_start then
+        tree:add(f.own_id_type, sub(type_start, type_start + #id_type - 1), tonumber(id_type))
+        tree:add(f.own_id, sub(id_start, id_start + #id - 1), id)
+        return
+    end
+
+    local state, level, battery, external, temperature = payload:match(
+        "^%s*39%s+PWR%s+STATE%s+(%-?%d+)%s+LVL%s+(%-?%d+)%s+BAT%s+(%S+)%s+EXT%s+(%S+)%s+TEMP%s+(%S+)")
+    if state and number(battery) and number(external) and number(temperature) then
+        local whole = sub(1, #payload)
+        tree:add(f.state, whole, tonumber(state))
+        tree:add(f.level, whole, tonumber(level))
+        tree:add(f.battery, whole, number(battery))
+        tree:add(f.external_voltage, whole, number(external))
+        tree:add(f.temperature, whole, number(temperature))
+        return
+    end
+
+    if #payload > 0 then
+        tree:add(f.message, sub(1, #payload), payload)
     end
 end
 
@@ -202,13 +423,20 @@ local function decode_proprietary(tvb, line, item)
     end
 
     local subtree = item:add(definition.field, tvb(0, #line))
-    local specs = definition[2]
-    for index, field in ipairs(fields) do
-        local spec = specs[index]
-        if spec then
-            add_field(subtree, tvb, spec, field)
-        elseif field[1] ~= "" then
-            subtree:add(f_value, range_of(tvb, field), field[1])
+    if address == "PFLAL" then
+        decode_pflal(subtree, tvb, fields)
+        return true
+    end
+    local index = 1
+    for _, spec in ipairs(definition[2]) do
+        if index > #fields then
+            break
+        end
+        index = index + add_field(subtree, tvb, spec, fields, index)
+    end
+    for i = index, #fields do
+        if fields[i][1] ~= "" then
+            subtree:add(f_value, range_of(tvb, fields[i]), fields[i][1])
         end
     end
     return true
