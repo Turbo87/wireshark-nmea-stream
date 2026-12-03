@@ -11,11 +11,9 @@ Transmission Control Protocol, Src Port: 4352, Dst Port: 50000, Seq: 13, Len: 14
 NMEA 0183 stream
     [Complete lines: 1]
     Sentence: $POV,E,2.15,P,1013.25*6E
-        Proprietary address: POV
-        Field: E
-        Field: 2.15
-        Field: P
-        Field: 1013.25
+        $POV OpenVario data
+            TE vario: 2.15 m/s
+            Static pressure: 1013.25 hPa
 
 Frame 3
 Ethernet II, Src: 20:53:45:4e:44:00, Dst: 20:52:45:43:56:00
@@ -24,11 +22,8 @@ Transmission Control Protocol, Src Port: 4352, Dst Port: 50000, Seq: 27, Len: 32
 NMEA 0183 stream
     [Complete lines: 1]
     Sentence: $POV,E,-0.42,Q,312.5,S,96.3*02
-        Proprietary address: POV
-        Field: E
-        Field: -0.42
-        Field: Q
-        Field: 312.5
-        Field: S
-        Field: 96.3
+        $POV OpenVario data
+            TE vario: -0.42 m/s
+            Dynamic pressure: 312.5 Pa
+            True airspeed: 96.3 km/h
 

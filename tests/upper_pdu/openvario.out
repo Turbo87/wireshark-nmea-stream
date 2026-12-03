@@ -1,0 +1,169 @@
+Frame 1
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,P,+949.30,Q,-24.57*7D
+        $POV OpenVario data
+            Static pressure: 949.3 hPa
+            Dynamic pressure: -24.57 Pa
+
+Frame 2
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,E,1.25,P,1013.25,T,15.3,V,12.4,H,65.2,S,96.3,R,1014.12,Q,312.5,L,1.02*2A
+        $POV OpenVario data
+            TE vario: 1.25 m/s
+            Static pressure: 1013.25 hPa
+            Temperature: 15.3°C
+            Battery voltage: 12.4 V
+            Relative humidity: 65.2%
+            True airspeed: 96.3 km/h
+            Total pressure: 1014.12 hPa
+            Dynamic pressure: 312.5 Pa
+            G-load: 1.02 g
+
+Frame 3
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,e,2.15*34
+        $POV OpenVario data
+            Uncompensated vario: 2.15 m/s
+
+Frame 4
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,A,-1.5099,-.0292,13.7134*18
+        $POV OpenVario data
+            Acceleration X: -1.5099 m/s²
+            Acceleration Y: -0.0292 m/s²
+            Acceleration Z: 13.7134 m/s²
+
+Frame 5
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,a,-1.5099,-.0292,13.7134*38
+        $POV OpenVario data
+            Unaligned acceleration X: -1.5099 m/s²
+            Unaligned acceleration Y: -0.0292 m/s²
+            Unaligned acceleration Z: 13.7134 m/s²
+
+Frame 6
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,G,4.165,-8.709,-10.479*1B
+        $POV OpenVario data
+            Angular rate X: 4.165°/s
+            Angular rate Y: -8.709°/s
+            Angular rate Z: -10.479°/s
+
+Frame 7
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,g,4.165,-8.709,-10.479*3B
+        $POV OpenVario data
+            Unaligned angular rate X: 4.165°/s
+            Unaligned angular rate Y: -8.709°/s
+            Unaligned angular rate Z: -10.479°/s
+
+Frame 8
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,C,VU*09
+        $POV OpenVario data
+            Command: VU (Vario volume up)
+
+Frame 9
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,C,MC,+0.5*28
+        $POV OpenVario data
+            Command: MC (Set MacCready)
+            MacCready: 0.5 m/s
+
+Frame 10
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,C,WL,1.1*13
+        $POV OpenVario data
+            Command: WL (Set wing load)
+            Wing load factor: 1.1
+
+Frame 11
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,C,BU,1.0*1E
+        $POV OpenVario data
+            Command: BU (Set bugs)
+            Bugs: 1
+
+Frame 12
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,C,RPO,-0.000227,0.017530,-0.937500*7A
+        $POV OpenVario data
+            Command: RPO (Real polar)
+            Real polar a: -0.000227
+            Real polar b: 0.01753
+            Real polar c: -0.9375
+
+Frame 13
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,C,NA,IPO*7F
+        $POV OpenVario data
+            Command: NA (Not available)
+            Unavailable setting: IPO (Ideal polar)
+
+Frame 14
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,?,RPO,MC,WL*2E
+        $POV OpenVario data
+            Query: RPO (Real polar)
+            Query: MC (MacCready)
+            Query: WL (Wing load)
+
+Frame 15
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,E,abc*6C
+        $POV OpenVario data
+            TE vario: abc
+                [Expert Info (Warning/Malformed): Field value is not valid: abc]
+                    [Field value is not valid: abc]
+                    [Severity level: Warning]
+                    [Group: Malformed]
+
+Frame 16
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,A,1.0,2.0*27
+        $POV OpenVario data
+            Acceleration X: 1 m/s²
+            Acceleration Y: 2 m/s²
+
+Frame 17
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,X,1.0,2.0*3E
+        $POV OpenVario data
+            Field: X
+            Field: 1.0
+            Field: 2.0
+

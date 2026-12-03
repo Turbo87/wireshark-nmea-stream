@@ -1,0 +1,19 @@
+# OpenVario sentences, including values that are not valid. Most come from
+# the examples of the OpenVario protocol 1.5.
+$POV,P,+949.30,Q,-24.57*7D\r\n
+$POV,E,1.25,P,1013.25,T,15.3,V,12.4,H,65.2,S,96.3,R,1014.12,Q,312.5,L,1.02*2A\r\n
+$POV,e,2.15*34\r\n
+$POV,A,-1.5099,-.0292,13.7134*18\r\n
+$POV,a,-1.5099,-.0292,13.7134*38\r\n
+$POV,G,4.165,-8.709,-10.479*1B\r\n
+$POV,g,4.165,-8.709,-10.479*3B\r\n
+$POV,C,VU*09\r\n
+$POV,C,MC,+0.5*28\r\n
+$POV,C,WL,1.1*13\r\n
+$POV,C,BU,1.0*1E\r\n
+$POV,C,RPO,-0.000227,0.017530,-0.937500*7A\r\n
+$POV,C,NA,IPO*7F\r\n
+$POV,?,RPO,MC,WL*2E\r\n
+$POV,E,abc*6C\r\n
+$POV,A,1.0,2.0*27\r\n
+$POV,X,1.0,2.0*3E\r\n
