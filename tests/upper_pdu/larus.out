@@ -3,237 +3,241 @@ EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 1]
     Sentence: $PLARW,288,29,I,A*69
-        Proprietary address: PLARW
-        Field: 288
-        Field: 29
-        Field: I
-        Field: A
+        $PLARW Larus wind
+            Wind direction: 288°
+            Wind speed: 29 km/h
+            Kind: I (Instantaneous)
+            Status: A (Valid)
 
 Frame 2
 EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 1]
     Sentence: $PLARW,288,29,A,A*61
-        Proprietary address: PLARW
-        Field: 288
-        Field: 29
-        Field: A
-        Field: A
+        $PLARW Larus wind
+            Wind direction: 288°
+            Wind speed: 29 km/h
+            Kind: A (Average)
+            Status: A (Valid)
 
 Frame 3
 EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 1]
     Sentence: $PLARA,27.5,4.0,69.2*45
-        Proprietary address: PLARA
-        Field: 27.5
-        Field: 4.0
-        Field: 69.2
+        $PLARA Larus attitude
+            Roll: 27.5°
+            Pitch: 4°
+            Yaw (true heading): 69.2°
 
 Frame 4
 EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 1]
     Sentence: $PLARD,922.54,M*10
-        Proprietary address: PLARD
-        Field: 922.54
-        Field: M
+        $PLARD Larus air density
+            Air density: 922.54 g/m³
+            Source: M (Measured)
 
 Frame 5
 EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 1]
     Sentence: $PLARD,922.54,X*05
-        Proprietary address: PLARD
-        Field: 922.54
-        Field: X
+        $PLARD Larus air density
+            Air density: 922.54 g/m³
+            Source: X
 
 Frame 6
 EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 1]
     Sentence: $PLARB,12.33*4C
-        Proprietary address: PLARB
-        Field: 12.33
+        $PLARB Larus battery and outside air
+            Supply voltage: 12.33 V
 
 Frame 7
 EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 1]
     Sentence: $PLARB,12.33,-23.8*5A
-        Proprietary address: PLARB
-        Field: 12.33
-        Field: -23.8
+        $PLARB Larus battery and outside air
+            Supply voltage: 12.33 V
+            Outside air temperature: -23.8°C
 
 Frame 8
 EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 1]
     Sentence: $PLARB,12.33,-23.8,75.0*6A
-        Proprietary address: PLARB
-        Field: 12.33
-        Field: -23.8
-        Field: 75.0
+        $PLARB Larus battery and outside air
+            Supply voltage: 12.33 V
+            Outside air temperature: -23.8°C
+            Outside relative humidity: 75%
 
 Frame 9
 EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 1]
     Sentence: $PLARV,1.46,2.98,2608,90*5C
-        Proprietary address: PLARV
-        Field: 1.46
-        Field: 2.98
-        Field: 2608
-        Field: 90
+        $PLARV Larus vario, altitude, and airspeed
+            Vario: 1.46 m/s
+            Average vario: 2.98 m/s
+            Pressure altitude: 2608 m
+            True airspeed: 90 km/h
 
 Frame 10
 EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 1]
     Sentence: $PLARV,1.46,2.98,2608,90,002.23*6D
-        Proprietary address: PLARV
-        Field: 1.46
-        Field: 2.98
-        Field: 2608
-        Field: 90
-        Field: 002.23
+        $PLARV Larus vario, altitude, and airspeed
+            Vario: 1.46 m/s
+            Average vario: 2.98 m/s
+            Pressure altitude: 2608 m
+            True airspeed: 90 km/h
+            G-load: 2.23 g
 
 Frame 11
 EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 1]
     Sentence: $PLARV,abc,2.98,2608,90*21
-        Proprietary address: PLARV
-        Field: abc
-        Field: 2.98
-        Field: 2608
-        Field: 90
+        $PLARV Larus vario, altitude, and airspeed
+            Vario: abc
+                [Expert Info (Warning/Malformed): Field value is not valid: abc]
+                    [Field value is not valid: abc]
+                    [Severity level: Warning]
+                    [Group: Malformed]
+            Average vario: 2.98 m/s
+            Pressure altitude: 2608 m
+            True airspeed: 90 km/h
 
 Frame 12
 EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 1]
     Sentence: $PLARS,L,MC,1.3*1E
-        Proprietary address: PLARS
-        Field: L
-        Field: MC
-        Field: 1.3
+        $PLARS Larus setting
+            Source: L (Larus)
+            Parameter: MC (MacCready)
+            MacCready: 1.3 m/s
 
 Frame 13
 EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 1]
     Sentence: $PLARS,L,BAL,0.752*5D
-        Proprietary address: PLARS
-        Field: L
-        Field: BAL
-        Field: 0.752
+        $PLARS Larus setting
+            Source: L (Larus)
+            Parameter: BAL (Ballast)
+            Ballast fraction: 0.752
 
 Frame 14
 EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 1]
     Sentence: $PLARS,L,BUGS,15*3B
-        Proprietary address: PLARS
-        Field: L
-        Field: BUGS
-        Field: 15
+        $PLARS Larus setting
+            Source: L (Larus)
+            Parameter: BUGS (Bugs)
+            Bugs: 15%
 
 Frame 15
 EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 1]
     Sentence: $PLARS,L,QNH,1013.2*74
-        Proprietary address: PLARS
-        Field: L
-        Field: QNH
-        Field: 1013.2
+        $PLARS Larus setting
+            Source: L (Larus)
+            Parameter: QNH (QNH)
+            QNH: 1013.2 hPa
 
 Frame 16
 EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 1]
     Sentence: $PLARS,L,CIR,1*55
-        Proprietary address: PLARS
-        Field: L
-        Field: CIR
-        Field: 1
+        $PLARS Larus setting
+            Source: L (Larus)
+            Parameter: CIR (Flight mode)
+            Flight mode: Circling (1)
 
 Frame 17
 EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 1]
     Sentence: $PLARS,H,MC,2.1*1B
-        Proprietary address: PLARS
-        Field: H
-        Field: MC
-        Field: 2.1
+        $PLARS Larus setting
+            Source: H (Host)
+            Parameter: MC (MacCready)
+            MacCready: 2.1 m/s
 
 Frame 18
 EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 1]
     Sentence: $PLARS,H,BAL,1.000*58
-        Proprietary address: PLARS
-        Field: H
-        Field: BAL
-        Field: 1.000
+        $PLARS Larus setting
+            Source: H (Host)
+            Parameter: BAL (Ballast)
+            Ballast fraction: 1
 
 Frame 19
 EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 1]
     Sentence: $PLARS,H,BUGS,0*0B
-        Proprietary address: PLARS
-        Field: H
-        Field: BUGS
-        Field: 0
+        $PLARS Larus setting
+            Source: H (Host)
+            Parameter: BUGS (Bugs)
+            Bugs: 0%
 
 Frame 20
 EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 1]
     Sentence: $PLARS,H,QNH,1031.4*76
-        Proprietary address: PLARS
-        Field: H
-        Field: QNH
-        Field: 1031.4
+        $PLARS Larus setting
+            Source: H (Host)
+            Parameter: QNH (QNH)
+            QNH: 1031.4 hPa
 
 Frame 21
 EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 1]
     Sentence: $PLARS,H,CIR,0*50
-        Proprietary address: PLARS
-        Field: H
-        Field: CIR
-        Field: 0
+        $PLARS Larus setting
+            Source: H (Host)
+            Parameter: CIR (Flight mode)
+            Flight mode: Cruise (0)
 
 Frame 22
 EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 1]
     Sentence: $PLARS,L,CIR,2*56
-        Proprietary address: PLARS
-        Field: L
-        Field: CIR
-        Field: 2
+        $PLARS Larus setting
+            Source: L (Larus)
+            Parameter: CIR (Flight mode)
+            Flight mode: Unknown (2)
 
 Frame 23
 EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 1]
     Sentence: $PLARS,L,XYZ,5*52
-        Proprietary address: PLARS
-        Field: L
-        Field: XYZ
-        Field: 5
+        $PLARS Larus setting
+            Source: L (Larus)
+            Parameter: XYZ
+            Field: 5
 
 Frame 24
 EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 1]
     Sentence: $PLARF,0.7.4-9-g3181cd5*31
-        Proprietary address: PLARF
-        Field: 0.7.4-9-g3181cd5
+        $PLARF Larus firmware version
+            Firmware version: 0.7.4-9-g3181cd5
 

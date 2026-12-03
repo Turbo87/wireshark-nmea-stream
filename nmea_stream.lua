@@ -245,6 +245,44 @@ local SENTENCES = {
         { "longitude", "Longitude", "lon" },
         { "elevation", "Elevation", "double", "m" },
     } },
+    -- The Larus definitions follow the Larus NMEA protocol 0.1.6. Earlier
+    -- versions send fewer trailing fields.
+    PLARA = { "Larus attitude", {
+        { "roll", "Roll", "double", "°" },
+        { "pitch", "Pitch", "double", "°" },
+        { "yaw", "Yaw (true heading)", "double", "°" },
+    } },
+    PLARB = { "Larus battery and outside air", {
+        { "supply_voltage", "Supply voltage", "double", "V" },
+        { "outside_air_temperature", "Outside air temperature", "double", "°C" },
+        { "humidity", "Outside relative humidity", "double", "%" },
+    } },
+    PLARD = { "Larus air density", {
+        { "air_density", "Air density", "double", "g/m³" },
+        { "source", "Source", "code", { M = "Measured", E = "Estimated" } },
+    } },
+    PLARF = { "Larus firmware version", {
+        { "firmware_version", "Firmware version", "string" },
+    } },
+    -- decode_plars() decodes the value with the unit of its parameter.
+    PLARS = { "Larus setting", {
+        { "source", "Source", "code", { L = "Larus", H = "Host" } },
+        { "parameter", "Parameter", "code", { MC = "MacCready", BAL = "Ballast",
+            BUGS = "Bugs", QNH = "QNH", CIR = "Flight mode" } },
+    } },
+    PLARV = { "Larus vario, altitude, and airspeed", {
+        { "vario", "Vario", "double", "m/s" },
+        { "average_vario", "Average vario", "double", "m/s" },
+        { "pressure_altitude", "Pressure altitude", "double", "m" },
+        { "true_airspeed", "True airspeed", "double", "km/h" },
+        { "g_load", "G-load", "double", "g" },
+    } },
+    PLARW = { "Larus wind", {
+        { "wind_direction", "Wind direction", "double", "°" },
+        { "wind_speed", "Wind speed", "double", "km/h" },
+        { "kind", "Kind", "code", { A = "Average", I = "Instantaneous" } },
+        { "status", "Status", "code", { A = "Valid" } },
+    } },
 }
 
 -- Returns the unit table of a double ProtoField. Degree units and percentages
@@ -349,6 +387,18 @@ for _, specs in pairs(POV_VALUES) do
 end
 for _, specs in pairs(POV_COMMANDS) do
     register_specs("nmea0183_stream.pov", specs)
+end
+
+-- Value of each $PLARS parameter.
+local PLARS_VALUES = {
+    MC = { "mac_cready", "MacCready", "double", "m/s" },
+    BAL = { "ballast", "Ballast fraction", "double" },
+    BUGS = { "bugs", "Bugs", "double", "%" },
+    QNH = { "qnh", "QNH", "double", "hPa" },
+    CIR = { "flight_mode", "Flight mode", "enum", { [0] = "Cruise", [1] = "Circling" } },
+}
+for _, spec in pairs(PLARS_VALUES) do
+    register_specs("nmea0183_stream.plars", { spec })
 end
 
 local pflal_fields = {
@@ -524,6 +574,17 @@ local function add_specs(tree, tvb, specs, fields, index)
     return index
 end
 
+-- Decodes the source, parameter, and value of $PLARS. Returns the index of
+-- the first field that it leaves undecoded.
+local function decode_plars(tree, tvb, fields)
+    local index = add_specs(tree, tvb, SENTENCES.PLARS[2], fields, 1)
+    local value = fields[2] and PLARS_VALUES[fields[2][1]]
+    if value then
+        index = add_specs(tree, tvb, { value }, fields, index)
+    end
+    return index
+end
+
 -- Decodes the datapoints, commands, and queries of $POV. Returns the index of
 -- the first field that it leaves undecoded. A command ends the sentence. The
 -- value count of an unknown type is unknown, so the decoding stops there.
@@ -657,6 +718,8 @@ local function decode_proprietary(tvb, line, item)
     local index
     if address == "POV" then
         index = decode_pov(subtree, tvb, fields)
+    elseif address == "PLARS" then
+        index = decode_plars(subtree, tvb, fields)
     else
         index = add_specs(subtree, tvb, definition[2], fields, 1)
     end

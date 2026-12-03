@@ -75,13 +75,20 @@ connections.
 | `$PLXVC` | LXNAV command |
 | `$PLXVTARG` | LXNAV navigation target |
 | `$POV` | OpenVario sensor data, commands, and queries |
+| `$PLARA` | Larus attitude |
+| `$PLARB` | Larus battery and outside air |
+| `$PLARD` | Larus air density |
+| `$PLARF` | Larus firmware version |
+| `$PLARS` | Larus setting |
+| `$PLARV` | Larus vario, altitude, and airspeed |
+| `$PLARW` | Larus wind |
 
 The fields of a sentence are below `nmea0183_stream.<address>`. For example,
 `nmea0183_stream.pflaa` finds all `$PFLAA` sentences, and
 `nmea0183_stream.pflaa.id == "DD8F12"` finds the reports of one aircraft. Values
 keep the units of the sentence. The FLARM definitions follow the FLARM data
 port ICD (FTD-012). The OpenVario definitions follow the OpenVario protocol
-1.5.
+1.5, and the Larus definitions follow the Larus NMEA protocol 0.1.6.
 
 ## Tests
 
