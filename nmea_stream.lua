@@ -7,8 +7,9 @@
 -- is one stream. For Upper PDU packets, each interface is one stream.
 --
 -- Upper PDU packets select the dissector with the dissector name
--- "nmea0183_stream". A heuristic finds NMEA 0183 over TCP and UDP. "Decode As"
--- also offers the dissector for TCP and UDP ports.
+-- "nmea0183_stream". The dissector owns the OpenVario TCP ports 4352 and 4353.
+-- A heuristic finds NMEA 0183 over other TCP and UDP ports. "Decode As" also
+-- offers the dissector for TCP and UDP ports.
 --
 -- The dissector decodes the proprietary sentences in SENTENCES and shows
 -- other proprietary sentences as a list of text fields. It gives standard
@@ -760,3 +761,6 @@ proto:register_heuristic("tcp", heuristic)
 proto:register_heuristic("udp", heuristic)
 DissectorTable.get("tcp.port"):add_for_decode_as(proto)
 DissectorTable.get("udp.port"):add_for_decode_as(proto)
+
+-- OpenVario: variod serves XCSoar on 4352, sensord serves variod on 4353.
+DissectorTable.get("tcp.port"):add("4352,4353", proto)
