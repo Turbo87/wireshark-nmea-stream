@@ -6,6 +6,8 @@ A Wireshark plugin for NMEA 0183 data that arrives as a byte stream.
 - Decodes every sentence in a packet, not only the first.
 - Works over TCP, UDP, and serial captures.
 
+![Wireshark decodes a FLARM traffic target that crosses two TCP segments](screenshot.png)
+
 ## Install
 
 The plugin needs Wireshark 4.4 or later, because it uses the built-in
