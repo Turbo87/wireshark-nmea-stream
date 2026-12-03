@@ -244,6 +244,13 @@ local SENTENCES = {
     } },
 }
 
+-- Returns the unit table of a double ProtoField. Degree units and percentages
+-- follow the value without a space.
+local function unit(symbol)
+    local space = (symbol:match("^°") or symbol == "%") and "" or " "
+    return { space .. symbol }
+end
+
 local function make_field(abbrev, label, kind, extra)
     if kind == "uint" then
         return ProtoField.uint32(abbrev, label)
@@ -254,9 +261,9 @@ local function make_field(abbrev, label, kind, extra)
     elseif kind == "hexcode" then
         return ProtoField.uint16(abbrev, label, base.HEX, extra)
     elseif kind == "double" then
-        return ProtoField.double(abbrev, extra and (label .. " [" .. extra .. "]") or label)
+        return ProtoField.double(abbrev, label, extra and unit(extra))
     elseif kind == "lat" or kind == "lon" then
-        return ProtoField.double(abbrev, label .. " [°]")
+        return ProtoField.double(abbrev, label, unit("°"))
     elseif kind == "bool01" or kind == "yn" then
         return ProtoField.bool(abbrev, label)
     else
@@ -286,8 +293,8 @@ local pflal_fields = {
     state = ProtoField.int32("nmea0183_stream.pflal.power.state", "Power state"),
     level = ProtoField.int32("nmea0183_stream.pflal.power.level", "Power level"),
     battery = ProtoField.double("nmea0183_stream.pflal.power.battery", "Battery"),
-    external_voltage = ProtoField.double("nmea0183_stream.pflal.power.external_voltage", "External voltage [V]"),
-    temperature = ProtoField.double("nmea0183_stream.pflal.power.temperature", "Operating temperature [°C]"),
+    external_voltage = ProtoField.double("nmea0183_stream.pflal.power.external_voltage", "External voltage", unit("V")),
+    temperature = ProtoField.double("nmea0183_stream.pflal.power.temperature", "Operating temperature", unit("°C")),
 }
 for _, field in pairs(pflal_fields) do
     table.insert(proto.fields, field)

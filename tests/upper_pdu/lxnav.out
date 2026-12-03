@@ -5,17 +5,17 @@ NMEA 0183 stream
     Sentence: $LXWP0,Y,222.3,1665.5,1.71,1.71,1.71,1.71,1.71,1.71,239,174,10.1*5E
         $LXWP0 LXNAV flight data
             Logger running: True
-            True airspeed [km/h]: 222.3
-            Pressure altitude [m]: 1665.5
-            Vario sample 1 [m/s]: 1.71
-            Vario sample 2 [m/s]: 1.71
-            Vario sample 3 [m/s]: 1.71
-            Vario sample 4 [m/s]: 1.71
-            Vario sample 5 [m/s]: 1.71
-            Vario sample 6 [m/s]: 1.71
-            Heading [°]: 239
-            Wind direction [°]: 174
-            Wind speed [km/h]: 10.1
+            True airspeed: 222.3 km/h
+            Pressure altitude: 1665.5 m
+            Vario sample 1: 1.71 m/s
+            Vario sample 2: 1.71 m/s
+            Vario sample 3: 1.71 m/s
+            Vario sample 4: 1.71 m/s
+            Vario sample 5: 1.71 m/s
+            Vario sample 6: 1.71 m/s
+            Heading: 239°
+            Wind direction: 174°
+            Wind speed: 10.1 km/h
 
 Frame 2
 EXPORTED_PDU
@@ -24,9 +24,9 @@ NMEA 0183 stream
     Sentence: $LXWP0,N,,1266.5,,,,,,,,248,23.1*55
         $LXWP0 LXNAV flight data
             Logger running: False
-            Pressure altitude [m]: 1266.5
-            Wind direction [°]: 248
-            Wind speed [km/h]: 23.1
+            Pressure altitude: 1266.5 m
+            Wind direction: 248°
+            Wind speed: 23.1 km/h
 
 Frame 3
 EXPORTED_PDU
@@ -44,7 +44,7 @@ NMEA 0183 stream
                     [Field value is not valid: abc]
                     [Severity level: Warning]
                     [Group: Malformed]
-            Pressure altitude [m]: 1266.5
+            Pressure altitude: 1266.5 m
 
 Frame 4
 EXPORTED_PDU
@@ -64,13 +64,13 @@ NMEA 0183 stream
     [Complete lines: 1]
     Sentence: $LXWP2,1.5,1.11,13,2.96,-3.03,1.35,45*02
         $LXWP2 LXNAV glide settings
-            MacCready [m/s]: 1.5
+            MacCready: 1.5 m/s
             Ballast overload factor: 1.11
-            Bugs [%]: 13
+            Bugs: 13%
             Polar a: 2.96
             Polar b: -3.03
             Polar c: 1.35
-            Volume [%]: 45
+            Volume: 45%
 
 Frame 6
 EXPORTED_PDU
@@ -78,18 +78,18 @@ NMEA 0183 stream
     [Complete lines: 1]
     Sentence: $LXWP3,47.76,0,2.0,5.0,15,30,2.5,1.0,0,100,0.1,,0*08
         $LXWP3 LXNAV vario settings
-            Altitude offset [ft]: 47.76
+            Altitude offset: 47.76 ft
             Speed command mode: External switch (0)
-            Vario filter [s]: 2
-            TE filter [s]: 5
-            TE level [%]: 15
-            Vario average [s]: 30
+            Vario filter: 2 s
+            TE filter: 5 s
+            TE level: 15%
+            Vario average: 30 s
             Vario range: 2.5
-            Speed command dead band [m/s]: 1
+            Speed command dead band: 1 m/s
             Switch mode: Normal (0)
-            Speed command switch speed [km/h]: 100
-            Smart diff [m/s²]: 0.1
-            Time offset [h]: 0
+            Speed command switch speed: 100 km/h
+            Smart diff: 0.1 m/s²
+            Time offset: 0 h
 
 Frame 7
 EXPORTED_PDU
@@ -97,12 +97,12 @@ NMEA 0183 stream
     [Complete lines: 1]
     Sentence: $PLXVF,,1.00,0.87,-0.12,-0.25,90.2,244.3,*64
         $PLXVF LXNAV vario fast data
-            Acceleration X [g]: 1
-            Acceleration Y [g]: 0.87
-            Acceleration Z [g]: -0.12
-            Vario [m/s]: -0.25
-            Indicated airspeed [m/s]: 90.2
-            Pressure altitude [m]: 244.3
+            Acceleration X: 1 g
+            Acceleration Y: 0.87 g
+            Acceleration Z: -0.12 g
+            Vario: -0.25 m/s
+            Indicated airspeed: 90.2 m/s
+            Pressure altitude: 244.3 m
 
 Frame 8
 EXPORTED_PDU
@@ -110,10 +110,10 @@ NMEA 0183 stream
     [Complete lines: 1]
     Sentence: $PLXVS,18.4,1,12.1,1543.2,L*00
         $PLXVS LXNAV vario slow data
-            Outside air temperature [°C]: 18.4
+            Outside air temperature: 18.4°C
             Mode: Speed command (1)
-            Supply voltage [V]: 12.1
-            IGC pressure altitude [m]: 1543.2
+            Supply voltage: 12.1 V
+            IGC pressure altitude: 1543.2 m
             Flap position: L
 
 Frame 9
@@ -154,9 +154,9 @@ NMEA 0183 stream
     Sentence: $PLXVTARG,KOLN,4628.80,N,01541.167,E,268.0*3C
         $PLXVTARG LXNAV navigation target
             Name: KOLN
-            Latitude [°]: 46.480000000000004
-            Longitude [°]: 15.686116666666665
-            Elevation [m]: 268
+            Latitude: 46.480000000000004°
+            Longitude: 15.686116666666665°
+            Elevation: 268 m
 
 Frame 12
 EXPORTED_PDU
@@ -165,9 +165,9 @@ NMEA 0183 stream
     Sentence: $PLXVTARG,SOUTH,3352.10,S,15112.50,W,12.0*6B
         $PLXVTARG LXNAV navigation target
             Name: SOUTH
-            Latitude [°]: -33.86833333333333
-            Longitude [°]: -151.20833333333334
-            Elevation [m]: 12
+            Latitude: -33.86833333333333°
+            Longitude: -151.20833333333334°
+            Elevation: 12 m
 
 Frame 13
 EXPORTED_PDU
@@ -189,6 +189,6 @@ NMEA 0183 stream
                     [Field value is not valid: 4628.80,X]
                     [Severity level: Warning]
                     [Group: Malformed]
-            Longitude [°]: 15.686116666666665
-            Elevation [m]: 268
+            Longitude: 15.686116666666665°
+            Elevation: 268 m
 
