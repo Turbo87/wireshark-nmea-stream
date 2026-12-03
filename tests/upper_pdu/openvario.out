@@ -1,0 +1,190 @@
+Frame 1
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,P,+949.30,Q,-24.57*7D
+        Proprietary address: POV
+        Field: P
+        Field: +949.30
+        Field: Q
+        Field: -24.57
+
+Frame 2
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,E,1.25,P,1013.25,T,15.3,V,12.4,H,65.2,S,96.3,R,1014.12,Q,312.5,L,1.02*2A
+        Proprietary address: POV
+        Field: E
+        Field: 1.25
+        Field: P
+        Field: 1013.25
+        Field: T
+        Field: 15.3
+        Field: V
+        Field: 12.4
+        Field: H
+        Field: 65.2
+        Field: S
+        Field: 96.3
+        Field: R
+        Field: 1014.12
+        Field: Q
+        Field: 312.5
+        Field: L
+        Field: 1.02
+
+Frame 3
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,e,2.15*34
+        Proprietary address: POV
+        Field: e
+        Field: 2.15
+
+Frame 4
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,A,-1.5099,-.0292,13.7134*18
+        Proprietary address: POV
+        Field: A
+        Field: -1.5099
+        Field: -.0292
+        Field: 13.7134
+
+Frame 5
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,a,-1.5099,-.0292,13.7134*38
+        Proprietary address: POV
+        Field: a
+        Field: -1.5099
+        Field: -.0292
+        Field: 13.7134
+
+Frame 6
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,G,4.165,-8.709,-10.479*1B
+        Proprietary address: POV
+        Field: G
+        Field: 4.165
+        Field: -8.709
+        Field: -10.479
+
+Frame 7
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,g,4.165,-8.709,-10.479*3B
+        Proprietary address: POV
+        Field: g
+        Field: 4.165
+        Field: -8.709
+        Field: -10.479
+
+Frame 8
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,C,VU*09
+        Proprietary address: POV
+        Field: C
+        Field: VU
+
+Frame 9
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,C,MC,+0.5*28
+        Proprietary address: POV
+        Field: C
+        Field: MC
+        Field: +0.5
+
+Frame 10
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,C,WL,1.1*13
+        Proprietary address: POV
+        Field: C
+        Field: WL
+        Field: 1.1
+
+Frame 11
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,C,BU,1.0*1E
+        Proprietary address: POV
+        Field: C
+        Field: BU
+        Field: 1.0
+
+Frame 12
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,C,RPO,-0.000227,0.017530,-0.937500*7A
+        Proprietary address: POV
+        Field: C
+        Field: RPO
+        Field: -0.000227
+        Field: 0.017530
+        Field: -0.937500
+
+Frame 13
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,C,NA,IPO*7F
+        Proprietary address: POV
+        Field: C
+        Field: NA
+        Field: IPO
+
+Frame 14
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,?,RPO,MC,WL*2E
+        Proprietary address: POV
+        Field: ?
+        Field: RPO
+        Field: MC
+        Field: WL
+
+Frame 15
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,E,abc*6C
+        Proprietary address: POV
+        Field: E
+        Field: abc
+
+Frame 16
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,A,1.0,2.0*27
+        Proprietary address: POV
+        Field: A
+        Field: 1.0
+        Field: 2.0
+
+Frame 17
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $POV,X,1.0,2.0*3E
+        Proprietary address: POV
+        Field: X
+        Field: 1.0
+        Field: 2.0
+
