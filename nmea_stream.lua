@@ -272,16 +272,20 @@ local function make_field(abbrev, label, kind, extra)
     end
 end
 
+local function register_specs(prefix, specs)
+    for _, spec in ipairs(specs) do
+        spec.field = make_field(prefix .. "." .. spec[1], spec[2], spec[3], spec[4])
+        table.insert(proto.fields, spec.field)
+    end
+end
+
 -- Registers the fields of each sentence below "nmea0183_stream.<address>",
 -- so that a filter such as `nmea0183_stream.pgrmz` selects one sentence type.
 for address, definition in pairs(SENTENCES) do
     local prefix = "nmea0183_stream." .. address:lower()
     definition.field = ProtoField.none(prefix, "$" .. address .. " " .. definition[1])
     table.insert(proto.fields, definition.field)
-    for _, spec in ipairs(definition[2]) do
-        spec.field = make_field(prefix .. "." .. spec[1], spec[2], spec[3], spec[4])
-        table.insert(proto.fields, spec.field)
-    end
+    register_specs(prefix, definition[2])
 end
 
 local pflal_fields = {
@@ -445,6 +449,18 @@ local function add_field(tree, tvb, spec, fields, index)
     return 1
 end
 
+-- Adds `specs` from the field at `index`. Returns the index after the last
+-- consumed field.
+local function add_specs(tree, tvb, specs, fields, index)
+    for _, spec in ipairs(specs) do
+        if index > #fields then
+            break
+        end
+        index = index + add_field(tree, tvb, spec, fields, index)
+    end
+    return index
+end
+
 -- Decodes the text of $PFLAL. FLARM devices send configuration changes, the
 -- own ID, and power state in this sentence. Other text shows as a message.
 local function decode_pflal(tree, tvb, fields)
@@ -550,13 +566,7 @@ local function decode_proprietary(tvb, line, item)
         decode_pflal(subtree, tvb, fields)
         return true
     end
-    local index = 1
-    for _, spec in ipairs(definition[2]) do
-        if index > #fields then
-            break
-        end
-        index = index + add_field(subtree, tvb, spec, fields, index)
-    end
+    local index = add_specs(subtree, tvb, definition[2], fields, 1)
     for i = index, #fields do
         if fields[i][1] ~= "" then
             subtree:add(f_value, range_of(tvb, fields[i]), fields[i][1])
