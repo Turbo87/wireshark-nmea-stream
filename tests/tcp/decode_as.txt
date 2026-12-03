@@ -1,0 +1,5 @@
+#tshark -d tcp.port==10110,nmea0183_stream
+# With Decode As, the dissector decodes the connection from the first segment.
+$GPRMC,134749.60,A,4857.88170,N,
+00705.83929,E,35.9,270.6,281224,,,D*61\r\n
+$GPGGA,134749.60,4857.88170,N,00705.83929,E,2,25,1.00,1452.0,M,47.2,M,,*63\r\n

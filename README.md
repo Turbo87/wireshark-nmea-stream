@@ -6,6 +6,87 @@ A Wireshark plugin for NMEA 0183 data that arrives as a byte stream.
 - Decodes every sentence in a packet, not only the first.
 - Works over TCP, UDP, and serial captures.
 
+![Wireshark decodes a FLARM traffic target that crosses two TCP segments](screenshot.png)
+
+## Install
+
+The plugin needs Wireshark 4.4 or later, because it uses the built-in
+`nmea0183` dissector.
+
+Copy `nmea_stream.lua` to the personal Lua plugins folder. `tshark -G folders`
+shows this folder, for example `~/.local/lib/wireshark/plugins/`. To use the
+plugin once, run `tshark -X lua_script:nmea_stream.lua -r capture.pcapng`.
+
+## Use
+
+Wireshark selects the plugin in these cases:
+
+- A heuristic finds NMEA 0183 over TCP and UDP. It accepts a conversation at
+  the first packet with a sentence that has a correct checksum. Over TCP, that
+  packet must also end with a complete sentence. Only a two-pass decode
+  (`tshark -2`) also decodes the packets before it.
+- "Decode As" offers the plugin for TCP and UDP ports. Use it to decode a
+  conversation from its first packet.
+- In an Upper PDU capture (`LINKTYPE_WIRESHARK_UPPER_PDU`), a packet selects
+  the plugin with the dissector name `nmea0183_stream`.
+
+Each direction of a TCP or UDP conversation is one stream. In an Upper PDU
+capture, each interface is one stream.
+
+The plugin gives each complete standard sentence to the built-in `nmea0183`
+dissector. It decodes the proprietary sentences in the list below and checks
+their checksums. It shows other proprietary sentences as a list of fields.
+
+Over TCP, Wireshark shows the reassembled segments of a sentence. For Upper PDU
+and UDP, these filters find packets where a sentence crosses a packet boundary:
+
+- `nmea0183_stream.partial`: the packet ends with an unfinished sentence.
+- `nmea0183_stream.continued_from`: a sentence started in an earlier packet.
+
+## Example
+
+[`example.pcapng`](example.pcapng) holds eight minutes of a flight with two
+TCP connections. `192.168.4.10:2000` sends the FLARM sentences, and
+`192.168.4.11:2000` sends all other sentences. The heuristic finds both
+connections.
+
+## Proprietary sentences
+
+| Address | Sentence |
+| --- | --- |
+| `$PFLAU` | FLARM status and threat |
+| `$PFLAA` | FLARM traffic target |
+| `$PFLAE` | FLARM self-test result and errors |
+| `$PFLAJ` | FLARM flight and IGC recording state |
+| `$PFLAC` | FLARM configuration |
+| `$PFLAV` | FLARM version |
+| `$PFLAM` | FLARM messaging |
+| `$PFLAL` | FLARM debug message |
+| `$PGRMZ` | Garmin barometric altitude |
+| `$LXWP0` | LXNAV flight data |
+| `$LXWP1` | LXNAV device information |
+| `$LXWP2` | LXNAV glide settings |
+| `$LXWP3` | LXNAV vario settings |
+| `$PLXVF` | LXNAV vario fast data |
+| `$PLXVS` | LXNAV vario slow data |
+| `$PLXV0` | LXNAV vario setting |
+| `$PLXVC` | LXNAV command |
+| `$PLXVTARG` | LXNAV navigation target |
+
+The fields of a sentence are below `nmea0183_stream.<address>`. For example,
+`nmea0183_stream.pflaa` finds all `$PFLAA` sentences, and
+`nmea0183_stream.pflaa.id == "DD8F12"` finds the reports of one aircraft. Values
+keep the units of the sentence. The FLARM definitions follow the FLARM data
+port ICD (FTD-012).
+
+## Tests
+
+`tests/run.sh` builds a capture from each test case in `tests/`, decodes it with
+`tshark`, and compares the result with the `.out` file. A `.2.out` file holds
+the expected two-pass decode when it differs. The script needs `tshark`,
+`text2pcap`, and `mergecap`. Run `UPDATE=1 tests/run.sh` to replace the `.out`
+files.
+
 ## License
 
 Licensed under either of

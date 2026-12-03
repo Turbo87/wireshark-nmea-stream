@@ -1,0 +1,282 @@
+Frame 1
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PFLAU,11,1,2,1,0,,0,,,*7C
+        $PFLAU FLARM status and threat
+            Received devices: 11
+            Transmission OK: True
+            GPS status: 3D fix, airborne (2)
+            Power OK: True
+            Alarm level: No alarm (0)
+            Alarm type: None (0x00)
+
+Frame 2
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PFLAU,3,1,2,1,2,-30,2,-46,355,DD8F12*00
+        $PFLAU FLARM status and threat
+            Received devices: 3
+            Transmission OK: True
+            GPS status: 3D fix, airborne (2)
+            Power OK: True
+            Alarm level: Important (10-15 s to impact) (2)
+            Relative bearing [°]: -30
+            Alarm type: Aircraft (0x02)
+            Relative vertical [m]: -46
+            Relative distance [m]: 355
+            ID: DD8F12
+
+Frame 3
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PFLAU,2,1,2,1,1,,41,,,DD8F12*07
+        $PFLAU FLARM status and threat
+            Received devices: 2
+            Transmission OK: True
+            GPS status: 3D fix, airborne (2)
+            Power OK: True
+            Alarm level: Low (15-20 s to impact) (1)
+            Alarm type: Unknown (0x41) (Alert Zone)
+            ID: DD8F12
+
+Frame 4
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PFLAU,1,2,2,1,0,,0,,,*4E
+        $PFLAU FLARM status and threat
+            Received devices: 1
+            Transmission OK: 2
+                [Expert Info (Warning/Malformed): Field value is not valid: 2]
+                    [Field value is not valid: 2]
+                    [Severity level: Warning]
+                    [Group: Malformed]
+            GPS status: 3D fix, airborne (2)
+            Power OK: True
+            Alarm level: No alarm (0)
+            Alarm type: None (0x00)
+
+Frame 5
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PFLAA,0,-1540,-1020,-1126,1,39103C!FJLKN,93,0,33,4.9,8*63
+        $PFLAA FLARM traffic target
+            Alarm level: No alarm (0)
+            Relative north [m]: -1540
+            Relative east [m]: -1020
+            Relative vertical [m]: -1126
+            ID type: ICAO (1)
+            ID: 39103C!FJLKN
+            Track [°]: 93
+            Turn rate [°/s]: 0
+            Ground speed [m/s]: 33
+            Climb rate [m/s]: 4.9
+            Aircraft type: Piston aircraft (0x08)
+
+Frame 6
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PFLAA,2,-120,250,30,2,DD8F12,180,-2.5,30.1,-1.2,1,0,0,-81.5*22
+        $PFLAA FLARM traffic target
+            Alarm level: Important (10-15 s to impact) (2)
+            Relative north [m]: -120
+            Relative east [m]: 250
+            Relative vertical [m]: 30
+            ID type: FLARM (2)
+            ID: DD8F12
+            Track [°]: 180
+            Turn rate [°/s]: -2.5
+            Ground speed [m/s]: 30.1
+            Climb rate [m/s]: -1.2
+            Aircraft type: Glider (0x01)
+            No-track: False
+            Source: FLARM (0)
+            RSSI [dBm]: -81.5
+
+Frame 7
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PFLAA,x,10,20,30,1,DD8F12,,,,,G*05
+        $PFLAA FLARM traffic target
+            Alarm level: x
+                [Expert Info (Warning/Malformed): Field value is not valid: x]
+                    [Field value is not valid: x]
+                    [Severity level: Warning]
+                    [Group: Malformed]
+            Relative north [m]: 10
+            Relative east [m]: 20
+            Relative vertical [m]: 30
+            ID type: ICAO (1)
+            ID: DD8F12
+            Aircraft type: G
+                [Expert Info (Warning/Malformed): Field value is not valid: G]
+                    [Field value is not valid: G]
+                    [Severity level: Warning]
+                    [Group: Malformed]
+
+Frame 8
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PFLAE,A,2,33,GPS antenna*36
+        $PFLAE FLARM self-test result and errors
+            Query type: A (Answer)
+            Severity: Functionality may be reduced (2)
+            Error code: GPS antenna (0x0033)
+            Message: GPS antenna
+
+Frame 9
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PFLAE,A,0,0*33
+        $PFLAE FLARM self-test result and errors
+            Query type: A (Answer)
+            Severity: No error (0)
+            Error code: None (0x0000)
+
+Frame 10
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PFLAE,R*20
+        $PFLAE FLARM self-test result and errors
+            Query type: R (Request)
+
+Frame 11
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PFLAJ,A,1,1,0*20
+        $PFLAJ FLARM flight and IGC recording state
+            Query type: A (Answer)
+            Flight state: In flight (1)
+            Flight recorder state: Recording (1)
+            TIS-B/ADS-R client status: TIS-B/ADS-R unavailable (0)
+
+Frame 12
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PFLAC,A,NMEAOUT,61*7B
+        $PFLAC FLARM configuration
+            Query type: A (Answer)
+            Item: NMEAOUT
+            Value: 61
+
+Frame 13
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PFLAC,S,PRIV,0*0A
+        $PFLAC FLARM configuration
+            Query type: S (Set)
+            Item: PRIV
+            Value: 0
+
+Frame 14
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PFLAC,A,CFLAGS,1,2*06
+        $PFLAC FLARM configuration
+            Query type: A (Answer)
+            Item: CFLAGS
+            Value: 1
+            Value: 2
+
+Frame 15
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PFLAV,A,2.00,7.20,10.1*15
+        $PFLAV FLARM version
+            Query type: A (Answer)
+            Hardware version: 2.00
+            Firmware version: 7.20
+            Obstacle database version: 10.1
+
+Frame 16
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PFLAM,U,1,ABC123,AREG,442D54455354*0E
+        $PFLAM FLARM messaging
+            Message kind: U (Unsolicited identity)
+            ID type: ICAO (1)
+            ID: ABC123
+            Message type: AREG (Registration)
+            Identity: D-TEST
+
+Frame 17
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PFLAM,U,1,ABC123,ACALL,4G*5E
+        $PFLAM FLARM messaging
+            Message kind: U (Unsolicited identity)
+            ID type: ICAO (1)
+            ID: ABC123
+            Message type: ACALL (Callsign)
+            Identity: 4G
+                [Expert Info (Warning/Malformed): Field value is not valid: 4G]
+                    [Field value is not valid: 4G]
+                    [Severity level: Warning]
+                    [Group: Malformed]
+
+Frame 18
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PFLAL,095417GPS 7 39*0C
+        $PFLAL FLARM debug message
+            Time (UTC): 09:54:17
+            Message: GPS 7 39
+
+Frame 19
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PFLAL,09541739 PWR STATE 4 LVL 28 BAT 0.00 EXT 13.06 TEMP 37.8*01
+        $PFLAL FLARM debug message
+            Time (UTC): 09:54:17
+            Power state: 4
+            Power level: 28
+            Battery: 0
+            External voltage [V]: 13.06
+            Operating temperature [°C]: 37.8
+
+Frame 20
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PFLAL,09541707NMEAOUT 61*1C
+        $PFLAL FLARM debug message
+            Time (UTC): 09:54:17
+            Configuration key: NMEAOUT
+            Configuration value: 61
+
+Frame 21
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PFLAL,095417ID 2 DD8F12*37
+        $PFLAL FLARM debug message
+            Time (UTC): 09:54:17
+            Own ID type: FLARM (2)
+            Own ID: DD8F12
+
+Frame 22
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PFLAL,no time*4F
+        $PFLAL FLARM debug message
+            Message: no time
+

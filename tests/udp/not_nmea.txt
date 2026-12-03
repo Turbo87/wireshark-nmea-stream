@@ -1,0 +1,3 @@
+# The heuristic rejects text that holds no sentence with a correct checksum.
+hello\r\n
+$GPGGA,134749.60,4857.88170,N,00705.83929,E,2,25,1.00,1452.0,M,47.2,M,,*64\r\n
