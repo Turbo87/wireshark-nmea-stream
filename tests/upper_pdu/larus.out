@@ -1,0 +1,243 @@
+Frame 1
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PLARW,288,29,I,A*69
+        $PLARW Larus wind
+            Wind direction: 288°
+            Wind speed: 29 km/h
+            Kind: I (Instantaneous)
+            Status: A (Valid)
+
+Frame 2
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PLARW,288,29,A,A*61
+        $PLARW Larus wind
+            Wind direction: 288°
+            Wind speed: 29 km/h
+            Kind: A (Average)
+            Status: A (Valid)
+
+Frame 3
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PLARA,27.5,4.0,69.2*45
+        $PLARA Larus attitude
+            Roll: 27.5°
+            Pitch: 4°
+            Yaw (true heading): 69.2°
+
+Frame 4
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PLARD,922.54,M*10
+        $PLARD Larus air density
+            Air density: 922.54 g/m³
+            Source: M (Measured)
+
+Frame 5
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PLARD,922.54,X*05
+        $PLARD Larus air density
+            Air density: 922.54 g/m³
+            Source: X
+
+Frame 6
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PLARB,12.33*4C
+        $PLARB Larus battery and outside air
+            Supply voltage: 12.33 V
+
+Frame 7
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PLARB,12.33,-23.8*5A
+        $PLARB Larus battery and outside air
+            Supply voltage: 12.33 V
+            Outside air temperature: -23.8°C
+
+Frame 8
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PLARB,12.33,-23.8,75.0*6A
+        $PLARB Larus battery and outside air
+            Supply voltage: 12.33 V
+            Outside air temperature: -23.8°C
+            Outside relative humidity: 75%
+
+Frame 9
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PLARV,1.46,2.98,2608,90*5C
+        $PLARV Larus vario, altitude, and airspeed
+            Vario: 1.46 m/s
+            Average vario: 2.98 m/s
+            Pressure altitude: 2608 m
+            True airspeed: 90 km/h
+
+Frame 10
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PLARV,1.46,2.98,2608,90,002.23*6D
+        $PLARV Larus vario, altitude, and airspeed
+            Vario: 1.46 m/s
+            Average vario: 2.98 m/s
+            Pressure altitude: 2608 m
+            True airspeed: 90 km/h
+            G-load: 2.23 g
+
+Frame 11
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PLARV,abc,2.98,2608,90*21
+        $PLARV Larus vario, altitude, and airspeed
+            Vario: abc
+                [Expert Info (Warning/Malformed): Field value is not valid: abc]
+                    [Field value is not valid: abc]
+                    [Severity level: Warning]
+                    [Group: Malformed]
+            Average vario: 2.98 m/s
+            Pressure altitude: 2608 m
+            True airspeed: 90 km/h
+
+Frame 12
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PLARS,L,MC,1.3*1E
+        $PLARS Larus setting
+            Source: L (Larus)
+            Parameter: MC (MacCready)
+            MacCready: 1.3 m/s
+
+Frame 13
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PLARS,L,BAL,0.752*5D
+        $PLARS Larus setting
+            Source: L (Larus)
+            Parameter: BAL (Ballast)
+            Ballast fraction: 0.752
+
+Frame 14
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PLARS,L,BUGS,15*3B
+        $PLARS Larus setting
+            Source: L (Larus)
+            Parameter: BUGS (Bugs)
+            Bugs: 15%
+
+Frame 15
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PLARS,L,QNH,1013.2*74
+        $PLARS Larus setting
+            Source: L (Larus)
+            Parameter: QNH (QNH)
+            QNH: 1013.2 hPa
+
+Frame 16
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PLARS,L,CIR,1*55
+        $PLARS Larus setting
+            Source: L (Larus)
+            Parameter: CIR (Flight mode)
+            Flight mode: Circling (1)
+
+Frame 17
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PLARS,H,MC,2.1*1B
+        $PLARS Larus setting
+            Source: H (Host)
+            Parameter: MC (MacCready)
+            MacCready: 2.1 m/s
+
+Frame 18
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PLARS,H,BAL,1.000*58
+        $PLARS Larus setting
+            Source: H (Host)
+            Parameter: BAL (Ballast)
+            Ballast fraction: 1
+
+Frame 19
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PLARS,H,BUGS,0*0B
+        $PLARS Larus setting
+            Source: H (Host)
+            Parameter: BUGS (Bugs)
+            Bugs: 0%
+
+Frame 20
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PLARS,H,QNH,1031.4*76
+        $PLARS Larus setting
+            Source: H (Host)
+            Parameter: QNH (QNH)
+            QNH: 1031.4 hPa
+
+Frame 21
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PLARS,H,CIR,0*50
+        $PLARS Larus setting
+            Source: H (Host)
+            Parameter: CIR (Flight mode)
+            Flight mode: Cruise (0)
+
+Frame 22
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PLARS,L,CIR,2*56
+        $PLARS Larus setting
+            Source: L (Larus)
+            Parameter: CIR (Flight mode)
+            Flight mode: Unknown (2)
+
+Frame 23
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PLARS,L,XYZ,5*52
+        $PLARS Larus setting
+            Source: L (Larus)
+            Parameter: XYZ
+            Field: 5
+
+Frame 24
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PLARF,0.7.4-9-g3181cd5*31
+        $PLARF Larus firmware version
+            Firmware version: 0.7.4-9-g3181cd5
+
