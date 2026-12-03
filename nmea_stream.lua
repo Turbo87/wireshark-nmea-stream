@@ -1,12 +1,15 @@
 -- NMEA 0183 byte stream dissector for Wireshark.
 --
--- A packet can end in the middle of a sentence. The dissector keeps the
--- unfinished bytes of each stream and joins them with the next packet of the
--- same stream. For Upper PDU packets, each interface is one stream.
+-- A packet can end in the middle of a sentence. Over TCP, the dissector uses
+-- the TCP reassembly of Wireshark. For Upper PDU packets and UDP, the
+-- dissector keeps the unfinished bytes of each stream and joins them with the
+-- next packet of the same stream. Each direction of a TCP or UDP conversation
+-- is one stream. For Upper PDU packets, each interface is one stream.
 --
 -- Upper PDU packets select the dissector with the dissector name
--- "nmea0183_stream". The dissector gives each complete sentence to the
--- built-in "nmea0183" dissector.
+-- "nmea0183_stream". A heuristic finds NMEA 0183 over TCP and UDP. "Decode As"
+-- also offers the dissector for TCP and UDP ports. The dissector gives each
+-- complete sentence to the built-in "nmea0183" dissector.
 
 set_plugin_info({
     version = "0.0.0",
@@ -61,8 +64,42 @@ local function set_columns(pinfo, names, unfinished)
     pinfo.cols.info = table.concat(names, " ")
 end
 
--- The dissector records the lines of each frame when it first sees the frame
--- in file order. tshark -2 can skip the dissector on its first pass. The
+-- TCP path: TCP reassembles the segments. The dissector asks for more data
+-- until the payload ends with a complete line.
+local function dissect_reassembled(tvb, pinfo, tree)
+    local raw = tvb:raw()
+    local last_lf = raw:match(".*()\n")
+    if not last_lf then
+        if #raw > MAX_PENDING then
+            local subtree = tree:add(proto, tvb())
+            subtree:add_proto_expert_info(e_long_line)
+            return tvb:len()
+        end
+        pinfo.desegment_offset = 0
+        pinfo.desegment_len = DESEGMENT_ONE_MORE_SEGMENT
+        return tvb:len()
+    end
+
+    local subtree = tree:add(proto, tvb(0, last_lf))
+    local lines = {}
+    local start = 1
+    while start <= last_lf do
+        local lf = raw:find("\n", start, true)
+        table.insert(lines, { tvb(start - 1, lf - start + 1):tvb() })
+        start = lf + 1
+    end
+    subtree:add(f_lines, #lines):set_generated()
+    set_columns(pinfo, decode_lines(lines, pinfo, tree, subtree), false)
+
+    if last_lf < #raw then
+        pinfo.desegment_offset = last_lf
+        pinfo.desegment_len = DESEGMENT_ONE_MORE_SEGMENT
+    end
+    return tvb:len()
+end
+
+-- Buffered path for Upper PDU and UDP. The dissector records the lines of
+-- each frame when it first sees the frame in file order. tshark -2 can skip the dissector on its first pass. The
 -- second pass is also in file order, so the dissector builds the records
 -- there.
 
@@ -79,8 +116,15 @@ function proto.init()
     last_number = 0
 end
 
--- Identifies one byte stream.
+local tcp_stream = Field.new("tcp.stream")
+local udp_stream = Field.new("udp.stream")
+
+-- Identifies one direction of one byte stream.
 local function stream_key(pinfo)
+    local udp = udp_stream()
+    if udp then
+        return string.format("udp %d %s %d", udp(), tostring(pinfo.src), pinfo.src_port)
+    end
     return string.format("interface %d", interface_id()())
 end
 
@@ -117,7 +161,7 @@ local function record_frame(tvb, number, key)
     return record
 end
 
-function proto.dissector(tvb, pinfo, tree)
+local function dissect_buffered(tvb, pinfo, tree)
     local number = pinfo.number
     local record = frames[number]
     if not record then
@@ -151,3 +195,45 @@ function proto.dissector(tvb, pinfo, tree)
     set_columns(pinfo, names, record.partial_offset ~= nil)
     return tvb:len()
 end
+
+function proto.dissector(tvb, pinfo, tree)
+    if pinfo.can_desegment > 0 then
+        return dissect_reassembled(tvb, pinfo, tree)
+    end
+    return dissect_buffered(tvb, pinfo, tree)
+end
+
+local function xor_checksum(text)
+    local sum = 0
+    for i = 1, #text do
+        sum = sum ~ text:byte(i)
+    end
+    return sum
+end
+
+-- Accepts a TCP or UDP conversation when the payload holds a sentence with a
+-- correct checksum. Later packets of the conversation go to the dissector
+-- directly. Bytes before the first accepted packet are not decoded.
+--
+-- TCP does not allow reassembly in the heuristic call. Over TCP, the
+-- heuristic therefore accepts only a packet that ends with a complete line.
+-- After that packet, the TCP stream is at a sentence boundary.
+local function heuristic(tvb, pinfo, tree)
+    local raw = tvb:raw()
+    if tcp_stream() and raw:sub(-1) ~= "\n" then
+        return false
+    end
+    for body, declared in raw:gmatch("[$!]([%u%d][^$!\r\n]*)%*(%x%x)\r?\n") do
+        if xor_checksum(body) == tonumber(declared, 16) then
+            pinfo.conversation = proto
+            proto.dissector(tvb, pinfo, tree)
+            return true
+        end
+    end
+    return false
+end
+
+proto:register_heuristic("tcp", heuristic)
+proto:register_heuristic("udp", heuristic)
+DissectorTable.get("tcp.port"):add_for_decode_as(proto)
+DissectorTable.get("udp.port"):add_for_decode_as(proto)

@@ -17,11 +17,23 @@ plugin once, run `tshark -X lua_script:nmea_stream.lua -r capture.pcapng`.
 
 ## Use
 
-In an Upper PDU capture (`LINKTYPE_WIRESHARK_UPPER_PDU`), a packet selects the
-plugin with the dissector name `nmea0183_stream`. Each interface is one stream.
+Wireshark selects the plugin in these cases:
+
+- A heuristic finds NMEA 0183 over TCP and UDP. It accepts a conversation at
+  the first packet with a sentence that has a correct checksum. Over TCP, that
+  packet must also end with a complete sentence. Only a two-pass decode
+  (`tshark -2`) also decodes the packets before it.
+- "Decode As" offers the plugin for TCP and UDP ports. Use it to decode a
+  conversation from its first packet.
+- In an Upper PDU capture (`LINKTYPE_WIRESHARK_UPPER_PDU`), a packet selects
+  the plugin with the dissector name `nmea0183_stream`.
+
+Each direction of a TCP or UDP conversation is one stream. In an Upper PDU
+capture, each interface is one stream.
 
 The plugin gives each complete sentence to the built-in `nmea0183` dissector.
-These filters find packets where a sentence crosses a packet boundary:
+Over TCP, Wireshark shows the reassembled segments of a sentence. For Upper PDU
+and UDP, these filters find packets where a sentence crosses a packet boundary:
 
 - `nmea0183_stream.partial`: the packet ends with an unfinished sentence.
 - `nmea0183_stream.continued_from`: a sentence started in an earlier packet.
@@ -29,7 +41,8 @@ These filters find packets where a sentence crosses a packet boundary:
 ## Tests
 
 `tests/run.sh` builds a capture from each test case in `tests/`, decodes it with
-`tshark`, and compares the result with the `.out` file. It needs `tshark`,
+`tshark`, and compares the result with the `.out` file. A `.2.out` file holds
+the expected two-pass decode when it differs. The script needs `tshark`,
 `text2pcap`, and `mergecap`. Run `UPDATE=1 tests/run.sh` to replace the `.out`
 files.
 
