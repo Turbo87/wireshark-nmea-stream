@@ -1,0 +1,27 @@
+# Larus sentences, including values that are not valid. Most come from the
+# examples of the Larus NMEA protocol 0.1.6. The $PLARS BAL and $PLARF
+# examples there have incorrect checksums, so these use correct ones.
+$PLARW,288,29,I,A*69\r\n
+$PLARW,288,29,A,A*61\r\n
+$PLARA,27.5,4.0,69.2*45\r\n
+$PLARD,922.54,M*10\r\n
+$PLARD,922.54,X*05\r\n
+$PLARB,12.33*4C\r\n
+$PLARB,12.33,-23.8*5A\r\n
+$PLARB,12.33,-23.8,75.0*6A\r\n
+$PLARV,1.46,2.98,2608,90*5C\r\n
+$PLARV,1.46,2.98,2608,90,002.23*6D\r\n
+$PLARV,abc,2.98,2608,90*21\r\n
+$PLARS,L,MC,1.3*1E\r\n
+$PLARS,L,BAL,0.752*5D\r\n
+$PLARS,L,BUGS,15*3B\r\n
+$PLARS,L,QNH,1013.2*74\r\n
+$PLARS,L,CIR,1*55\r\n
+$PLARS,H,MC,2.1*1B\r\n
+$PLARS,H,BAL,1.000*58\r\n
+$PLARS,H,BUGS,0*0B\r\n
+$PLARS,H,QNH,1031.4*76\r\n
+$PLARS,H,CIR,0*50\r\n
+$PLARS,L,CIR,2*56\r\n
+$PLARS,L,XYZ,5*52\r\n
+$PLARF,0.7.4-9-g3181cd5*31\r\n
