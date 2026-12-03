@@ -6,12 +6,12 @@ UPDATE=1 replaces the expected output.
 A test case is a text file in a transport directory: upper_pdu, tcp, or udp.
 Each line is the payload of one packet, with escapes such as \\r and \\n. Blank
 lines and lines that start with "#" are ignored, except that "#tshark ARGS"
-adds arguments to the tshark command line. Packet n has the timestamp n
-seconds.
+adds arguments to the tshark command line and "#port N" sets the source port
+for tcp and udp. Packet n has the timestamp n seconds.
 
 The prefix "@N " puts a packet in stream N. For upper_pdu, stream N is
-interface N. For tcp and udp, stream N goes from 192.0.2.1:10110 to
-192.0.2.2:5000N.
+interface N. For tcp and udp, stream N goes from 192.0.2.1 to 192.0.2.2:5000N.
+The source port is 10110 unless "#port" sets it.
 """
 
 import os
@@ -39,6 +39,7 @@ class Scenario:
         default_factory=lambda: defaultdict(list)
     )
     tshark_args: list[str] = field(default_factory=list)
+    port: int = 10110
 
 
 @dataclass
@@ -89,6 +90,8 @@ def parse_scenario(path: Path) -> Scenario:
     for line in path.read_bytes().decode().split("\n"):
         if line.startswith("#tshark "):
             scenario.tshark_args += shlex.split(line.removeprefix("#tshark "))
+        if line.startswith("#port "):
+            scenario.port = int(line.removeprefix("#port "))
         if not line or line.startswith("#"):
             continue
         number += 1
@@ -119,9 +122,9 @@ def build_capture(
             case "upper_pdu":
                 options = ["-l", "252", "-P", "nmea0183_stream"]
             case "tcp":
-                options = ["-4", "192.0.2.1,192.0.2.2", "-T", f"10110,5000{stream}"]
+                options = ["-4", "192.0.2.1,192.0.2.2", "-T", f"{scenario.port},5000{stream}"]
             case "udp":
-                options = ["-4", "192.0.2.1,192.0.2.2", "-u", f"10110,5000{stream}"]
+                options = ["-4", "192.0.2.1,192.0.2.2", "-u", f"{scenario.port},5000{stream}"]
             case _:
                 pytest.fail(f"unknown transport {transport}")
         text = work / f"stream-{stream}.txt"
