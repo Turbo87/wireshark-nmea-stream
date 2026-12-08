@@ -1,0 +1,14 @@
+Frame 1
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 0]
+    Unfinished sentence: 244750524d432c3133343734392e36302c412c343835372e38383137302c
+
+Frame 2
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    [Sentence starts in frame: 1]
+    Sentence: $GPRMC,134749.60,A,4857.88170,$PFLAC,R,ID*07
+NMEA 0183 protocol
+

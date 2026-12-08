@@ -1,0 +1,5 @@
+# Interface IDs start again in each section, so an unfinished sentence does not
+# continue in the next section.
+$GPRMC,134749.60,A,4857.88170,
+#section
+$PFLAC,R,ID*07\r\n
