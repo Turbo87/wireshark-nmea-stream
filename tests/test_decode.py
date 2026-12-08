@@ -33,7 +33,7 @@ TESTS = Path(__file__).parent
 PLUGIN = TESTS.parent / "nmea_stream.lua"
 CASES = sorted(TESTS.glob("*/*.txt"))
 STREAM_PREFIX = re.compile(r"@(\d+)([<>]?) (.*)")
-FRAME_SUMMARY = re.compile(rb"^(Frame \d+):.*$", re.MULTILINE)
+FRAME_SUMMARY = re.compile(rb"^(Frame \d+):.*?( \((?:in|out)bound\))?$", re.MULTILINE)
 
 
 @dataclass
@@ -75,8 +75,8 @@ class Tools:
         stderr = result.stderr.decode()
         assert result.returncode == 0 and not stderr, f"tshark failed:\n{stderr}"
         # The frame summary line differs between Wireshark versions, so only
-        # the frame number is kept.
-        return FRAME_SUMMARY.sub(rb"\1", result.stdout).decode()
+        # the frame number and the direction are kept.
+        return FRAME_SUMMARY.sub(rb"\1\2", result.stdout).decode()
 
 
 @pytest.fixture(scope="session")

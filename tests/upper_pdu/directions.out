@@ -1,10 +1,10 @@
-Frame 1
+Frame 1 (inbound)
 EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 0]
     Unfinished sentence: 244750524d432c3133343734392e36302c412c343835372e38383137302c
 
-Frame 2
+Frame 2 (outbound)
 EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 1]
@@ -13,7 +13,7 @@ NMEA 0183 stream
             Query type: R (Read)
             Item: ID
 
-Frame 3
+Frame 3 (inbound)
 EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 1]
@@ -22,13 +22,13 @@ NMEA 0183 stream
     Unfinished sentence: 245047524d5a2c
 NMEA 0183 protocol
 
-Frame 4
+Frame 4 (outbound)
 EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 0]
     Unfinished sentence: 2450464c41432c522c
 
-Frame 5
+Frame 5 (inbound)
 EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 1]
@@ -39,7 +39,7 @@ NMEA 0183 stream
             Altitude unit: F (Feet)
             Fix dimension: 3D (3)
 
-Frame 6
+Frame 6 (outbound)
 EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 1]
