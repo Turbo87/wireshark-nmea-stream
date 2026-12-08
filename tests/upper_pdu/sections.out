@@ -8,7 +8,8 @@ Frame 2
 EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 1]
-    [Sentence starts in frame: 1]
-    Sentence: $GPRMC,134749.60,A,4857.88170,$PFLAC,R,ID*07
-NMEA 0183 protocol
+    Sentence: $PFLAC,R,ID*07
+        $PFLAC FLARM configuration
+            Query type: R (Read)
+            Item: ID
 

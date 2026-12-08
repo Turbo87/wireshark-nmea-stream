@@ -33,7 +33,8 @@ Wireshark selects the plugin in these cases:
   the plugin with the dissector name `nmea0183_stream`.
 
 Each direction of a TCP or UDP conversation is one stream. In an Upper PDU
-capture, each interface is one stream.
+capture, each direction of an interface is one stream. The pcapng packet flags
+set the direction.
 
 The plugin gives each complete standard sentence to the built-in `nmea0183`
 dissector. It decodes the proprietary sentences in the list below and checks

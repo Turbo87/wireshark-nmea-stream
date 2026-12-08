@@ -8,16 +8,19 @@ Frame 2
 EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 1]
-    [Sentence starts in frame: 1]
-    Sentence: $GPRMC,134749.60,A,4857.88170,$PFLAC,R,ID*07
-NMEA 0183 protocol
+    Sentence: $PFLAC,R,ID*07
+        $PFLAC FLARM configuration
+            Query type: R (Read)
+            Item: ID
 
 Frame 3
 EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 1]
-    Line without sentence start: N,00705.83929,E,35.9,270.6,281224,,,D*61
+    [Sentence starts in frame: 1]
+    Sentence: $GPRMC,134749.60,A,4857.88170,N,00705.83929,E,35.9,270.6,281224,,,D*61
     Unfinished sentence: 245047524d5a2c
+NMEA 0183 protocol
 
 Frame 4
 EXPORTED_PDU
@@ -30,29 +33,19 @@ EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 1]
     [Sentence starts in frame: 3]
-    Sentence: $PGRMZ,$PFLAC,R,4764,F,3*0A
-        [Expert Info (Warning/Checksum): Incorrect checksum 0A, expected 24]
-            [Incorrect checksum 0A, expected 24]
-            [Severity level: Warning]
-            [Group: Checksum]
+    Sentence: $PGRMZ,4764,F,3*0A
         $PGRMZ Garmin barometric altitude
-            Altitude: $PFLAC
-                [Expert Info (Warning/Malformed): Field value is not valid: $PFLAC]
-                    [Field value is not valid: $PFLAC]
-                    [Severity level: Warning]
-                    [Group: Malformed]
-            Altitude unit: R
-            Fix dimension: 4764
-                [Expert Info (Warning/Malformed): Field value is not valid: 4764]
-                    [Field value is not valid: 4764]
-                    [Severity level: Warning]
-                    [Group: Malformed]
-            Field: F
-            Field: 3
+            Altitude: 4764
+            Altitude unit: F (Feet)
+            Fix dimension: 3D (3)
 
 Frame 6
 EXPORTED_PDU
 NMEA 0183 stream
     [Complete lines: 1]
-    Line without sentence start: ID*07
+    [Sentence starts in frame: 4]
+    Sentence: $PFLAC,R,ID*07
+        $PFLAC FLARM configuration
+            Query type: R (Read)
+            Item: ID
 

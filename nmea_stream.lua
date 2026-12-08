@@ -4,7 +4,8 @@
 -- the TCP reassembly of Wireshark. For Upper PDU packets and UDP, the
 -- dissector keeps the unfinished bytes of each stream and joins them with the
 -- next packet of the same stream. Each direction of a TCP or UDP conversation
--- is one stream. For Upper PDU packets, each interface is one stream.
+-- is one stream. For Upper PDU packets, each direction of an interface is one
+-- stream. Interface IDs are unique only inside a pcapng section.
 --
 -- Upper PDU packets select the dissector with the dissector name
 -- "nmea0183_stream". The dissector owns the OpenVario TCP ports 4352 and 4353.
@@ -41,6 +42,7 @@ local e_bad_value = ProtoExpert.new("nmea0183_stream.bad_value", "Field value is
     expert.group.MALFORMED, expert.severity.WARN)
 proto.experts = { e_long_line, e_checksum, e_no_checksum, e_bad_value }
 
+local section_number = Field.new("frame.section_number")
 local interface_id = Field.new("frame.interface_id")
 local nmea0183 = Dissector.get("nmea0183")
 
@@ -824,7 +826,8 @@ local function stream_key(pinfo)
     if udp then
         return string.format("udp %d %s %d", udp(), tostring(pinfo.src), pinfo.src_port)
     end
-    return string.format("interface %d", interface_id()())
+    return string.format("section %d interface %d direction %d",
+        section_number()(), interface_id()(), pinfo.p2p_dir)
 end
 
 local function record_frame(tvb, number, key)
