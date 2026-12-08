@@ -797,9 +797,9 @@ local function dissect_reassembled(tvb, pinfo, tree)
 end
 
 -- Buffered path for Upper PDU and UDP. The dissector records the lines of
--- each frame when it first sees the frame in file order. tshark -2 can skip the dissector on its first pass. The
--- second pass is also in file order, so the dissector builds the records
--- there.
+-- each frame when it first sees the frame in file order. The first pass of
+-- tshark -2 can skip the dissector or call it without field values. The second
+-- pass is also in file order, so the dissector builds the records there.
 
 -- Per stream: unfinished bytes and the frame where they started.
 local pending
@@ -814,6 +814,7 @@ function proto.init()
     last_number = 0
 end
 
+local frame_number = Field.new("frame.number")
 local tcp_stream = Field.new("tcp.stream")
 local udp_stream = Field.new("udp.stream")
 
@@ -863,7 +864,7 @@ local function dissect_buffered(tvb, pinfo, tree)
     local number = pinfo.number
     local record = frames[number]
     if not record then
-        if number <= last_number then
+        if number <= last_number or not frame_number() then
             return 0
         end
         record = record_frame(tvb, number, stream_key(pinfo))
