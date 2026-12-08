@@ -1,0 +1,15 @@
+Frame 1
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 0]
+    Unfinished sentence: 244750524d432c3133343734392e36302c412c343835372e38383137302c
+
+Frame 2
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PFLAC,R,ID*07
+        $PFLAC FLARM configuration
+            Query type: R (Read)
+            Item: ID
+

@@ -1,0 +1,51 @@
+Frame 1 (inbound)
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 0]
+    Unfinished sentence: 244750524d432c3133343734392e36302c412c343835372e38383137302c
+
+Frame 2 (outbound)
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    Sentence: $PFLAC,R,ID*07
+        $PFLAC FLARM configuration
+            Query type: R (Read)
+            Item: ID
+
+Frame 3 (inbound)
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    [Sentence starts in frame: 1]
+    Sentence: $GPRMC,134749.60,A,4857.88170,N,00705.83929,E,35.9,270.6,281224,,,D*61
+    Unfinished sentence: 245047524d5a2c
+NMEA 0183 protocol
+
+Frame 4 (outbound)
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 0]
+    Unfinished sentence: 2450464c41432c522c
+
+Frame 5 (inbound)
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    [Sentence starts in frame: 3]
+    Sentence: $PGRMZ,4764,F,3*0A
+        $PGRMZ Garmin barometric altitude
+            Altitude: 4764
+            Altitude unit: F (Feet)
+            Fix dimension: 3D (3)
+
+Frame 6 (outbound)
+EXPORTED_PDU
+NMEA 0183 stream
+    [Complete lines: 1]
+    [Sentence starts in frame: 4]
+    Sentence: $PFLAC,R,ID*07
+        $PFLAC FLARM configuration
+            Query type: R (Read)
+            Item: ID
+

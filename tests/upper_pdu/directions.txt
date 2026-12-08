@@ -1,0 +1,8 @@
+# Each direction of an interface is a separate stream. A command goes out while
+# an incoming sentence is unfinished, and the other way around.
+@0< $GPRMC,134749.60,A,4857.88170,
+@0> $PFLAC,R,ID*07\r\n
+@0< N,00705.83929,E,35.9,270.6,281224,,,D*61\r\n$PGRMZ,
+@0> $PFLAC,R,
+@0< 4764,F,3*0A\r\n
+@0> ID*07\r\n
